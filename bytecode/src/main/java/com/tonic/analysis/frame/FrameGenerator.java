@@ -334,7 +334,9 @@ public class FrameGenerator
         // return) still requires a frame, but the worklist never reaches it so it has no simulated state. It
         // falls through into the next reachable block, and a stray nop cannot net-change the operand stack, so
         // its frame must match that fall-through destination's state. Assign the next reachable target's state
-        // (or the method-entry state if nothing follows) - a valid, self-consistent frame for dead code.
+        // (or the method-entry state if nothing follows) - a valid, self-consistent frame for dead code. A dead
+        // block that is only nops ending in an athrow (the form a frame-computing writer leaves dead code in)
+        // never falls through and pops a Throwable, so its frame carries one on the stack instead.
         List<Integer> sortedTargets = new ArrayList<>(frameTargets);
         Collections.sort(sortedTargets);
         for (int i = 0; i < sortedTargets.size(); i++)
@@ -354,10 +356,37 @@ public class FrameGenerator
                     break;
                 }
             }
-            states.put(target, fill != null ? fill : initialState);
+            TypeState dead = fill != null ? fill : initialState;
+            if (isDeadThrow(instructionList, offsetToIndex.get(target)))
+            {
+                dead = createExceptionHandlerState(dead, 0);
+                maxStackSlots = Math.max(maxStackSlots, dead.stackSlots());
+            }
+            states.put(target, dead);
         }
 
         return states;
+    }
+
+    private boolean isDeadThrow(List<Instruction> instructions, Integer index)
+    {
+        if (index == null)
+        {
+            return false;
+        }
+        for (int i = index; i < instructions.size(); i++)
+        {
+            int opcode = instructions.get(i).getOpcode();
+            if (opcode == ATHROW.getCode())
+            {
+                return true;
+            }
+            if (opcode != NOP.getCode())
+            {
+                return false;
+            }
+        }
+        return false;
     }
 
     /**

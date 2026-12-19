@@ -654,6 +654,20 @@ public class TypeInference
             int classClassIndex = constPool.findOrAddClass("java/lang/Class").getIndex(constPool);
             return state.push(VerificationType.object(classClassIndex));
         }
+        else if (item instanceof ConstantDynamicItem)
+        {
+            return state.push(descriptorToType(((ConstantDynamicItem) item).getDescriptor()));
+        }
+        else if (item instanceof MethodHandleItem)
+        {
+            int handleClassIndex = constPool.findOrAddClass("java/lang/invoke/MethodHandle").getIndex(constPool);
+            return state.push(VerificationType.object(handleClassIndex));
+        }
+        else if (item instanceof MethodTypeItem)
+        {
+            int typeClassIndex = constPool.findOrAddClass("java/lang/invoke/MethodType").getIndex(constPool);
+            return state.push(VerificationType.object(typeClassIndex));
+        }
 
         return state.push(VerificationType.object(getObjectClassIndex()));
     }
@@ -767,6 +781,12 @@ public class TypeInference
                 descriptor = methodRefItem.getDescriptor();
                 methodName = methodRefItem.getName();
             }
+            else if (item instanceof InterfaceRefItem)
+            {
+                InterfaceRefItem interfaceRefItem = (InterfaceRefItem) item;
+                descriptor = interfaceRefItem.getDescriptor();
+                methodName = interfaceRefItem.getName();
+            }
         }
         else if (instr instanceof InvokeStaticInstruction)
         {
@@ -778,6 +798,12 @@ public class TypeInference
                 MethodRefItem methodRefItem = (MethodRefItem) item;
                 descriptor = methodRefItem.getDescriptor();
                 methodName = methodRefItem.getName();
+            }
+            else if (item instanceof InterfaceRefItem)
+            {
+                InterfaceRefItem interfaceRefItem = (InterfaceRefItem) item;
+                descriptor = interfaceRefItem.getDescriptor();
+                methodName = interfaceRefItem.getName();
             }
         }
         else if (instr instanceof InvokeInterfaceInstruction)

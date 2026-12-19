@@ -1,5 +1,7 @@
 package com.tonic.analysis.frame;
 
+import com.tonic.parser.ClassFile;
+import com.tonic.parser.ClassPool;
 import com.tonic.parser.ConstPool;
 import com.tonic.parser.MethodEntry;
 import com.tonic.parser.attribute.stack.VerificationTypeInfo;
@@ -16,7 +18,8 @@ public final class TypeState
     private static Function<String, String> superclassResolver;
 
     /**
-     * Installs the global resolver used to walk superclass chains when merging reference types.
+     * Installs the global resolver used to walk superclass chains when merging reference types, consulted
+     * for classes absent from the class pool of the class being processed.
      * @param resolver maps an internal class name to its superclass name, or null if unknown
      */
     public static void setSuperclassResolver(Function<String, String> resolver)
@@ -567,9 +570,9 @@ public final class TypeState
         {
             String aName = resolveTypeName(a, constPool);
             String bName = resolveTypeName(b, constPool);
-            if (aName != null && bName != null && superclassResolver != null)
+            if (aName != null && bName != null)
             {
-                String common = findCommonSuperclass(aName, bName);
+                String common = findCommonSuperclass(aName, bName, constPool);
                 int classIndex = constPool.findOrAddClass(common).getIndex(constPool);
                 return VerificationType.object(classIndex);
             }
@@ -589,16 +592,15 @@ public final class TypeState
         return null;
     }
 
-    private static String findCommonSuperclass(String a, String b)
+    private static String findCommonSuperclass(String a, String b, ConstPool constPool)
     {
         if (a.equals(b)) return a;
-        if (superclassResolver == null) return "java/lang/Object";
 
         Set<String> aAncestors = new LinkedHashSet<>();
         String current = a;
         while (current != null && !current.isEmpty() && aAncestors.add(current))
         {
-            current = superclassResolver.apply(current);
+            current = superclassOf(current, constPool);
         }
 
         current = b;
@@ -608,10 +610,22 @@ public final class TypeState
             {
                 return current;
             }
-            current = superclassResolver.apply(current);
+            current = superclassOf(current, constPool);
         }
 
         return "java/lang/Object";
+    }
+
+    private static String superclassOf(String name, ConstPool constPool)
+    {
+        if (name.equals("java/lang/Object")) return null;
+
+        ClassFile owner = constPool.getClassFile();
+        ClassPool pool = owner == null ? null : owner.getClassPool();
+        ClassFile known = pool == null ? null : pool.get(name);
+        if (known != null) return known.getSuperClassName();
+
+        return superclassResolver == null ? null : superclassResolver.apply(name);
     }
 
     private static boolean isReferenceType(VerificationType type)
