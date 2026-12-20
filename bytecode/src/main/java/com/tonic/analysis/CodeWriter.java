@@ -5,8 +5,10 @@ import com.tonic.analysis.visitor.AbstractBytecodeVisitor;
 import com.tonic.parser.ConstPool;
 import com.tonic.parser.MethodEntry;
 import com.tonic.parser.attribute.CodeAttribute;
+import com.tonic.parser.attribute.LineNumberTableAttribute;
 import com.tonic.parser.attribute.StackMapTableAttribute;
 import com.tonic.parser.attribute.table.ExceptionTableEntry;
+import com.tonic.parser.attribute.table.LineNumberTableEntry;
 import com.tonic.analysis.instruction.*;
 import com.tonic.util.Logger;
 import com.tonic.util.Opcode;
@@ -40,6 +42,7 @@ public class CodeWriter
     private int maxLocals;
 
     private boolean modified = false;
+    private boolean frameRegeneration = true;
 
     /**
      * Constructs a CodeWriter for the given MethodEntry.
@@ -88,6 +91,15 @@ public class CodeWriter
     public ConstPool getConstPool()
     {
         return constPool;
+    }
+
+    /**
+     * Sets whether edits regenerate the StackMapTable and raise max_stack; on by default.
+     * @param frameRegeneration false to leave frames and max_stack untouched by edits
+     */
+    public void setFrameRegeneration(boolean frameRegeneration)
+    {
+        this.frameRegeneration = frameRegeneration;
     }
 
     /**
@@ -322,7 +334,7 @@ public class CodeWriter
             }
         }
         branchTargets.remove(handle);
-        relink(order);
+        relink(order, regionsWithout(Collections.singleton(handle)));
     }
 
     /**
@@ -349,7 +361,7 @@ public class CodeWriter
             order.add(instr == handle ? replacement : instr);
         }
         branchTargets.remove(handle);
-        relink(order);
+        relink(order, regionsReplacing(Collections.singletonMap(handle, replacement)));
     }
 
     /**
@@ -388,7 +400,7 @@ public class CodeWriter
         {
             branchTargets.remove(handle);
         }
-        relink(order);
+        relink(order, regionsReplacing(replacements));
     }
 
     /**
@@ -430,7 +442,7 @@ public class CodeWriter
         {
             branchTargets.remove(handle);
         }
-        relink(order);
+        relink(order, regionsWithout(toRemove));
     }
 
     /**
@@ -492,12 +504,78 @@ public class CodeWriter
      */
     public void insertBefore(Instruction handle, ClonedRange block)
     {
+        spliceBefore(handle, block, resolveExistingTable());
+    }
+
+    /**
+     * Inserts a cloned range before the handle as its new entry: branches, switch cases and exception handlers
+     * that entered at the handle enter at the range instead.
+     *
+     * @param handle the instruction to insert before
+     * @param block  the cloned range to splice
+     */
+    public void insertEntryBefore(Instruction handle, ClonedRange block)
+    {
+        if (block.instructions.isEmpty())
+        {
+            return;
+        }
+        Instruction entry = block.instructions.get(0);
+        List<ExceptionRegionRef> regions = new ArrayList<>();
+        for (ExceptionRegionRef r : resolveExistingTable())
+        {
+            regions.add(r.handler == handle ? new ExceptionRegionRef(r.start, r.last, entry, r.catchType) : r);
+        }
+        for (List<Instruction> targets : branchTargets.values())
+        {
+            targets.replaceAll(t -> t == handle ? entry : t);
+        }
+        spliceBefore(handle, block, regions);
+    }
+
+    private void spliceBefore(Instruction handle, ClonedRange block, List<ExceptionRegionRef> regions)
+    {
         List<Instruction> order = orderWith(handle, block.instructions, true);
         requireTargetsPresent(block, order);
         branchTargets.putAll(block.targets);
         bindExternalTargets(block, handle);
-        List<ExceptionRegionRef> regions = resolveExistingTable();
         regions.addAll(block.regions);
+        relink(order, regions);
+    }
+
+    /**
+     * Replaces an instruction with a cloned range in a single relink: branches, switch cases and exception
+     * regions that referred to the handle refer to the range instead.
+     *
+     * @param handle the instruction to replace
+     * @param block  the cloned range to put in its place
+     */
+    public void replaceInstruction(Instruction handle, ClonedRange block)
+    {
+        if (block.instructions.isEmpty())
+        {
+            removeInstruction(handle);
+            return;
+        }
+        Instruction entry = block.instructions.get(0);
+        Instruction exit = block.instructions.get(block.instructions.size() - 1);
+        Instruction successor = successorOf(handle);
+        List<Instruction> order = orderWith(handle, block.instructions, true);
+        order.removeIf(instr -> instr == handle);
+        requireTargetsPresent(block, order);
+        List<ExceptionRegionRef> regions = new ArrayList<>();
+        for (ExceptionRegionRef r : resolveExistingTable())
+        {
+            regions.add(new ExceptionRegionRef(r.start == handle ? entry : r.start, r.last == handle ? exit : r.last, r.handler == handle ? entry : r.handler, r.catchType));
+        }
+        regions.addAll(block.regions);
+        branchTargets.remove(handle);
+        for (List<Instruction> targets : branchTargets.values())
+        {
+            targets.replaceAll(t -> t == handle ? entry : t);
+        }
+        branchTargets.putAll(block.targets);
+        bindExternalTargets(block, successor);
         relink(order, regions);
     }
 
@@ -1368,6 +1446,8 @@ public class CodeWriter
      */
     private void relink(List<Instruction> newOrder, List<ExceptionRegionRef> regions)
     {
+        Map<Instruction, Integer> lines = resolveLineNumbers();
+
         // 1. Layout: provisional new offsets + per-instruction lengths (switch padding from new offset).
         Map<Instruction, Integer> newOff = InstructionLayout.layout(newOrder);
         Map<Integer, Instruction> newByOffset = new HashMap<>();
@@ -1438,6 +1518,7 @@ public class CodeWriter
 
         // 6. Attributes + bytecode + frames.
         rebuildExceptionTable(regions, newOff);
+        rebuildLineNumbers(lines, newOrder, newOff);
         dropTransientDebugAttributes();
         modified = true;
         ensureMaxLocals();
@@ -1679,6 +1760,50 @@ public class CodeWriter
     }
 
     /**
+     * The existing regions with replaced boundary instructions swapped for their replacements.
+     */
+    private List<ExceptionRegionRef> regionsReplacing(Map<Instruction, Instruction> replacements)
+    {
+        List<ExceptionRegionRef> regions = new ArrayList<>();
+        for (ExceptionRegionRef r : resolveExistingTable())
+        {
+            regions.add(new ExceptionRegionRef(replacements.getOrDefault(r.start, r.start), replacements.getOrDefault(r.last, r.last), replacements.getOrDefault(r.handler, r.handler), r.catchType));
+        }
+        return regions;
+    }
+
+    /**
+     * The existing regions with removed boundary instructions moved to the nearest surviving instruction; a region
+     * left empty is dropped.
+     */
+    private List<ExceptionRegionRef> regionsWithout(Set<Instruction> removed)
+    {
+        List<Instruction> order = getInstructionList();
+        List<ExceptionRegionRef> regions = new ArrayList<>();
+        for (ExceptionRegionRef r : resolveExistingTable())
+        {
+            int start = surviving(order, order.indexOf(r.start), 1, removed);
+            int last = surviving(order, order.indexOf(r.last), -1, removed);
+            int handler = surviving(order, order.indexOf(r.handler), 1, removed);
+            if (start <= last && handler < order.size())
+            {
+                regions.add(new ExceptionRegionRef(order.get(start), order.get(last), order.get(handler), r.catchType));
+            }
+        }
+        return regions;
+    }
+
+    private static int surviving(List<Instruction> order, int from, int step, Set<Instruction> removed)
+    {
+        int index = from;
+        while (index >= 0 && index < order.size() && removed.contains(order.get(index)))
+        {
+            index += step;
+        }
+        return index;
+    }
+
+    /**
      * Resolves PC-based entries to identity-based regions against {@code body}'s own layout.
      */
     private static List<ExceptionRegionRef> resolveRegions(List<ExceptionTableEntry> entries, List<Instruction> body)
@@ -1747,14 +1872,73 @@ public class CodeWriter
     }
 
     /**
-     * Drops debug tables whose offsets are invalidated by a structural edit (entries are immutable).
+     * Binds each line-number entry to the instruction it starts at, so it survives relayout.
+     */
+    private Map<Instruction, Integer> resolveLineNumbers()
+    {
+        Map<Instruction, Integer> lines = new IdentityHashMap<>();
+        LineNumberTableAttribute table = lineNumberTable();
+        if (table != null)
+        {
+            for (LineNumberTableEntry entry : table.getLineNumberTable())
+            {
+                Instruction start = instructions.get(entry.getStartPc());
+                if (start != null)
+                {
+                    lines.put(start, entry.getLineNumber());
+                }
+            }
+        }
+        return lines;
+    }
+
+    /**
+     * Rebuilds the line-number table from identity entries, deriving PCs from the final layout.
+     */
+    private void rebuildLineNumbers(Map<Instruction, Integer> lines, List<Instruction> newOrder, Map<Instruction, Integer> newOff)
+    {
+        LineNumberTableAttribute table = lineNumberTable();
+        if (table == null)
+        {
+            return;
+        }
+        List<LineNumberTableEntry> entries = table.getLineNumberTable();
+        entries.clear();
+        for (Instruction i : newOrder)
+        {
+            Integer line = lines.get(i);
+            if (line != null)
+            {
+                entries.add(new LineNumberTableEntry(newOff.get(i), line));
+            }
+        }
+        table.updateLength();
+        if (entries.isEmpty())
+        {
+            codeAttribute.getAttributes().remove(table);
+        }
+    }
+
+    private LineNumberTableAttribute lineNumberTable()
+    {
+        for (var a : codeAttribute.getAttributes())
+        {
+            if (a instanceof LineNumberTableAttribute)
+            {
+                return (LineNumberTableAttribute) a;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Drops local-variable tables, whose ranges are invalidated by a structural edit (entries are immutable).
      */
     private void dropTransientDebugAttributes()
     {
         codeAttribute.getAttributes().removeIf(a -> {
             String n = a.getClass().getSimpleName();
-            return n.equals("LineNumberTableAttribute")
-                    || n.equals("LocalVariableTableAttribute")
+            return n.equals("LocalVariableTableAttribute")
                     || n.equals("LocalVariableTypeTableAttribute");
         });
     }
@@ -1764,11 +1948,15 @@ public class CodeWriter
      */
     private void regenerateFrames()
     {
+        if (!frameRegeneration)
+        {
+            return;
+        }
         try
         {
             FrameGenerator fg = new FrameGenerator(constPool);
             fg.updateStackMapTable(methodEntry);
-            raiseMaxStack(fg.getMaxStack());
+            raiseMaxStack(fg.getMaxStack() > 0 ? fg.getMaxStack() : fg.computeMaxStack(methodEntry));
         }
         catch (Exception e)
         {

@@ -9,7 +9,9 @@ import com.tonic.parser.attribute.CodeAttribute;
 import com.tonic.parser.attribute.table.ExceptionTableEntry;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Copies a method from one {@link ClassFile} into another, re-resolving its constant-pool references into
@@ -75,11 +77,19 @@ public final class MethodGrafter
         CodeWriter.ClonedRange body = sourceWriter.cloneRangeWithTargets(
                 src.get(0), src.get(src.size() - 1), 0, tp, remapper::remap);
 
+        Map<Integer, Integer> moved = new HashMap<>();
+        for (int i = 0; i < src.size(); i++)
+        {
+            moved.put(src.get(i).getOffset(), body.instructions().get(i).getOffset());
+        }
+        Instruction last = body.instructions().get(src.size() - 1);
+        moved.put(srcCode.getCode().length, last.getOffset() + last.getLength());
+
         List<ExceptionTableEntry> exceptions = new ArrayList<>();
         for (ExceptionTableEntry ex : srcCode.getExceptionTable())
         {
             int catchType = ex.getCatchType() == 0 ? 0 : remapper.remap(ex.getCatchType());
-            exceptions.add(new ExceptionTableEntry(ex.getStartPc(), ex.getEndPc(), ex.getHandlerPc(), catchType));
+            exceptions.add(new ExceptionTableEntry(moved.get(ex.getStartPc()), moved.get(ex.getEndPc()), moved.get(ex.getHandlerPc()), catchType));
         }
 
         CodeWriter targetWriter = new CodeWriter(destination);

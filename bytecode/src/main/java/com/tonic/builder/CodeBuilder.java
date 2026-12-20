@@ -16,6 +16,7 @@ import com.tonic.type.TypeDescriptor;
 import com.tonic.util.ReturnType;
 
 import java.util.*;
+import java.util.function.ToIntFunction;
 
 import static com.tonic.analysis.instruction.ArithmeticInstruction.ArithmeticType;
 import static com.tonic.util.Opcode.*;
@@ -84,8 +85,14 @@ public class CodeBuilder
      */
     public CodeBuilder iconst(int value)
     {
-        int size = computeIconstSize(value);
-        addOp((bc, cw) -> bc.addIConst(value), size);
+        if (value >= Short.MIN_VALUE && value <= Short.MAX_VALUE)
+        {
+            addOp((bc, cw) -> bc.addIConst(value), computeIconstSize(value));
+        }
+        else
+        {
+            addConstantOp((bc, cw) -> bc.addIConst(value), cp -> cp.getIndexOf(cp.findOrAddInteger(value)));
+        }
         return this;
     }
 
@@ -93,8 +100,7 @@ public class CodeBuilder
     {
         if (value >= -1 && value <= 5) return 1;
         if (value >= Byte.MIN_VALUE && value <= Byte.MAX_VALUE) return 2;
-        if (value >= Short.MIN_VALUE && value <= Short.MAX_VALUE) return 3;
-        return 2;
+        return 3;
     }
 
     /**
@@ -116,8 +122,14 @@ public class CodeBuilder
      */
     public CodeBuilder fconst(float value)
     {
-        int size = (value == 0.0f || value == 1.0f || value == 2.0f) ? 1 : 2;
-        addOp((bc, cw) -> bc.addFConst(value), size);
+        if (value == 0.0f || value == 1.0f || value == 2.0f)
+        {
+            addOp((bc, cw) -> bc.addFConst(value), 1);
+        }
+        else
+        {
+            addConstantOp((bc, cw) -> bc.addFConst(value), cp -> cp.getIndexOf(cp.findOrAddFloat(value)));
+        }
         return this;
     }
 
@@ -153,7 +165,7 @@ public class CodeBuilder
     {
         if (value instanceof String)
         {
-            addOp((bc, cw) -> bc.addLdc((String) value), 2);
+            addConstantOp((bc, cw) -> bc.addLdc((String) value), cp -> cp.getIndexOf(cp.findOrAddString((String) value)));
         }
         else if (value instanceof Integer)
         {
@@ -186,7 +198,7 @@ public class CodeBuilder
      */
     public CodeBuilder ldcClass(String internalName)
     {
-        addOp((bc, cw) -> bc.addLdcClass(internalName), 2);
+        addConstantOp((bc, cw) -> bc.addLdcClass(internalName), cp -> cp.getIndexOf(cp.findOrAddClass(internalName)));
         return this;
     }
 
@@ -1862,6 +1874,12 @@ public class CodeBuilder
         sizedOps.add(new LegacyOp(op, size));
     }
 
+    private void addConstantOp(BytecodeOp op, ToIntFunction<ConstPool> index)
+    {
+        ops.add(op);
+        sizedOps.add(new ConstantOp(op, index));
+    }
+
     /**
      * Resolves labels and emits the recorded ops into the CodeWriter bound to {@code bc}, laying the snippet out
      * from offset 0.
@@ -1876,6 +1894,14 @@ public class CodeBuilder
 
         if (!labels.isEmpty())
         {
+            for (SizedOp op : sizedOps)
+            {
+                if (op instanceof ConstantOp)
+                {
+                    ((ConstantOp) op).resolve(cw.getConstPool());
+                }
+            }
+
             int maxIterations = 10;
             for (int iter = 0; iter < maxIterations; iter++)
             {
@@ -2000,9 +2026,10 @@ public class CodeBuilder
      */
     public CodeWriter.ClonedRange assemble(ClassFile target)
     {
-        Bytecode bc = new Bytecode(scratchMethod(target));
-        EmitResult emit = emitInto(bc);
-        return bc.getCodeWriter().toClonedRange(
+        CodeWriter scratch = new CodeWriter(scratchMethod(target));
+        scratch.setFrameRegeneration(false);
+        EmitResult emit = emitInto(new Bytecode(scratch));
+        return scratch.toClonedRange(
                 resolveExceptionEntries(target, emit.labelOffsets),
                 emit.externalRefs,
                 emit.continuationRefs);
@@ -2140,6 +2167,33 @@ public class CodeBuilder
         void emit(Bytecode bc, CodeWriter cw, Map<Label, Integer> labelOffsets, int currentOffset)
         {
             op.apply(bc, cw);
+        }
+    }
+
+    /**
+     * A constant load whose length depends on where its constant sits in the pool: {@code ldc} below index 256,
+     * {@code ldc_w} from there on.
+     */
+    private static class ConstantOp extends LegacyOp
+    {
+        private final ToIntFunction<ConstPool> index;
+        private int resolved = 2;
+
+        ConstantOp(BytecodeOp op, ToIntFunction<ConstPool> index)
+        {
+            super(op, 2);
+            this.index = index;
+        }
+
+        void resolve(ConstPool constPool)
+        {
+            resolved = index.applyAsInt(constPool) > 0xFF ? 3 : 2;
+        }
+
+        @Override
+        int getSize()
+        {
+            return resolved;
         }
     }
 
