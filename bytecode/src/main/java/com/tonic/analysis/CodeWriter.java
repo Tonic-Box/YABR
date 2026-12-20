@@ -559,7 +559,7 @@ public class CodeWriter
         }
         Instruction entry = block.instructions.get(0);
         Instruction exit = block.instructions.get(block.instructions.size() - 1);
-        Instruction successor = successorOf(handle);
+        Instruction successor = next(handle);
         List<Instruction> order = orderWith(handle, block.instructions, true);
         order.removeIf(instr -> instr == handle);
         requireTargetsPresent(block, order);
@@ -603,7 +603,7 @@ public class CodeWriter
         List<Instruction> order = orderWith(handle, block.instructions, false);
         requireTargetsPresent(block, order);
         branchTargets.putAll(block.targets);
-        bindExternalTargets(block, successorOf(handle));
+        bindExternalTargets(block, next(handle));
         List<ExceptionRegionRef> regions = resolveExistingTable();
         regions.addAll(block.regions);
         relink(order, regions);
@@ -748,9 +748,10 @@ public class CodeWriter
     }
 
     /**
-     * The instruction immediately after {@code handle} in the current layout, or null if it is last.
+     * @param handle an instruction of this method
+     * @return the instruction after it, or null if it is the last or not part of this method
      */
-    private Instruction successorOf(Instruction handle)
+    public Instruction next(Instruction handle)
     {
         boolean seen = false;
         for (Instruction i : instructions.values())
@@ -763,6 +764,24 @@ public class CodeWriter
             {
                 seen = true;
             }
+        }
+        return null;
+    }
+
+    /**
+     * @param handle an instruction of this method
+     * @return the instruction before it, or null if it is the first or not part of this method
+     */
+    public Instruction previous(Instruction handle)
+    {
+        Instruction previous = null;
+        for (Instruction i : instructions.values())
+        {
+            if (i == handle)
+            {
+                return previous;
+            }
+            previous = i;
         }
         return null;
     }

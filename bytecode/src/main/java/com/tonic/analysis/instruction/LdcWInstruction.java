@@ -10,7 +10,7 @@ import java.io.IOException;
 /**
  * Represents the LDC_W instruction (0x13).
  */
-public class LdcWInstruction extends Instruction
+public class LdcWInstruction extends Instruction implements LdcInsn
 {
     private final int cpIndex;
     private final ConstPool constPool;
@@ -32,6 +32,7 @@ public class LdcWInstruction extends Instruction
     /**
      * @return the cp index
      */
+    @Override
     public int getCpIndex()
     {
         return cpIndex;
@@ -137,6 +138,7 @@ public class LdcWInstruction extends Instruction
     /**
      * @return the const pool
      */
+    @Override
     public ConstPool getConstPool()
     {
         return constPool;

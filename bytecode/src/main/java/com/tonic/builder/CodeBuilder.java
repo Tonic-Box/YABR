@@ -156,6 +156,31 @@ public class CodeBuilder
     }
 
     /**
+     * Appends a push of a type's default value: zero, false or null, and nothing for void.
+     * @param type the type whose default to push
+     * @return this builder
+     */
+    public CodeBuilder pushDefault(TypeDescriptor type)
+    {
+        switch (type.getSort())
+        {
+            case TypeDescriptor.VOID:
+                return this;
+            case TypeDescriptor.LONG:
+                return lconst(0);
+            case TypeDescriptor.FLOAT:
+                return fconst(0);
+            case TypeDescriptor.DOUBLE:
+                return dconst(0);
+            case TypeDescriptor.ARRAY:
+            case TypeDescriptor.OBJECT:
+                return aconst_null();
+            default:
+                return iconst(0);
+        }
+    }
+
+    /**
      * Appends a constant load, routing numeric boxes to the matching typed constant push.
      * @param value a String, Integer, Long, Float or Double
      * @return this builder
@@ -277,6 +302,54 @@ public class CodeBuilder
     {
         addOp((bc, cw) -> bc.addALoad(index), 2);
         return this;
+    }
+
+    /**
+     * Appends the load matching a type from a local slot.
+     * @param type the type of the local
+     * @param index the local variable slot
+     * @return this builder
+     */
+    public CodeBuilder load(TypeDescriptor type, int index)
+    {
+        switch (type.getSort())
+        {
+            case TypeDescriptor.LONG:
+                return lload(index);
+            case TypeDescriptor.FLOAT:
+                return fload(index);
+            case TypeDescriptor.DOUBLE:
+                return dload(index);
+            case TypeDescriptor.ARRAY:
+            case TypeDescriptor.OBJECT:
+                return aload(index);
+            default:
+                return iload(index);
+        }
+    }
+
+    /**
+     * Appends the store matching a type to a local slot.
+     * @param type the type of the local
+     * @param index the local variable slot
+     * @return this builder
+     */
+    public CodeBuilder store(TypeDescriptor type, int index)
+    {
+        switch (type.getSort())
+        {
+            case TypeDescriptor.LONG:
+                return lstore(index);
+            case TypeDescriptor.FLOAT:
+                return fstore(index);
+            case TypeDescriptor.DOUBLE:
+                return dstore(index);
+            case TypeDescriptor.ARRAY:
+            case TypeDescriptor.OBJECT:
+                return astore(index);
+            default:
+                return istore(index);
+        }
     }
 
     /**
@@ -522,6 +595,20 @@ public class CodeBuilder
     {
         addOp((bc, cw) -> cw.appendInstruction(new Pop2Instruction(POP2.getCode(), cw.getBytecodeSize())), 1);
         return this;
+    }
+
+    /**
+     * Appends the pop discarding a value of a type: {@code pop}, {@code pop2}, or nothing for void.
+     * @param type the type of the value on top of the stack
+     * @return this builder
+     */
+    public CodeBuilder pop(TypeDescriptor type)
+    {
+        if (type.getSort() == TypeDescriptor.VOID)
+        {
+            return this;
+        }
+        return type.getSize() == 2 ? pop2() : pop();
     }
 
     /**
@@ -1468,6 +1555,28 @@ public class CodeBuilder
         return this;
     }
 
+    /**
+     * Appends the same invoke as a call instruction: its kind, owner, name and descriptor.
+     * @param call the call to repeat
+     * @return this builder
+     */
+    public CodeBuilder invoke(InvokeInsn call)
+    {
+        if (call instanceof InvokeStaticInstruction)
+        {
+            return invokestatic(call.getOwnerClass(), call.getMethodName(), call.getMethodDescriptor());
+        }
+        if (call instanceof InvokeInterfaceInstruction)
+        {
+            return invokeinterface(call.getOwnerClass(), call.getMethodName(), call.getMethodDescriptor());
+        }
+        if (call instanceof InvokeSpecialInstruction)
+        {
+            return invokespecial(call.getOwnerClass(), call.getMethodName(), call.getMethodDescriptor());
+        }
+        return invokevirtual(call.getOwnerClass(), call.getMethodName(), call.getMethodDescriptor());
+    }
+
     private int countInterfaceArgs(String descriptor)
     {
         int count = 1;
@@ -1715,6 +1824,16 @@ public class CodeBuilder
     }
 
     /**
+     * Appends {@code checkcast} to an object or array type.
+     * @param type the type to cast the top reference to
+     * @return this builder
+     */
+    public CodeBuilder checkcast(TypeDescriptor type)
+    {
+        return checkcast(type.isArray() ? type.getDescriptor() : type.getInternalName());
+    }
+
+    /**
      * Appends {@code instanceof}, replacing the top reference with 1 when it is of the given type.
      * @param type internal name to test against
      * @return this builder
@@ -1778,6 +1897,31 @@ public class CodeBuilder
     {
         addOp((bc, cw) -> bc.addReturn(ReturnType.ARETURN), 1);
         return this;
+    }
+
+    /**
+     * Appends the return matching a type.
+     * @param type the method's return type
+     * @return this builder
+     */
+    public CodeBuilder return_(TypeDescriptor type)
+    {
+        switch (type.getSort())
+        {
+            case TypeDescriptor.VOID:
+                return vreturn();
+            case TypeDescriptor.LONG:
+                return lreturn();
+            case TypeDescriptor.FLOAT:
+                return freturn();
+            case TypeDescriptor.DOUBLE:
+                return dreturn();
+            case TypeDescriptor.ARRAY:
+            case TypeDescriptor.OBJECT:
+                return areturn();
+            default:
+                return ireturn();
+        }
     }
 
     /**

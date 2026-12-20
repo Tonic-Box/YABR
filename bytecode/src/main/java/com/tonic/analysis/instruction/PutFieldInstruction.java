@@ -13,7 +13,7 @@ import java.io.IOException;
 /**
  * Represents the PUTFIELD and PUTSTATIC instructions (0xB5, 0xB3).
  */
-public class PutFieldInstruction extends Instruction
+public class PutFieldInstruction extends Instruction implements FieldInsn
 {
     private final FieldType type;
     private final int fieldIndex;
@@ -165,6 +165,7 @@ public class PutFieldInstruction extends Instruction
      * Returns the field name.
      * @return The field name.
      */
+    @Override
     public String getFieldName()
     {
         FieldRefItem field = (FieldRefItem) constPool.getItem(fieldIndex);
@@ -178,6 +179,7 @@ public class PutFieldInstruction extends Instruction
      * Returns the field descriptor.
      * @return The field descriptor.
      */
+    @Override
     public String getFieldDescriptor()
     {
         FieldRefItem field = (FieldRefItem) constPool.getItem(fieldIndex);
@@ -191,6 +193,7 @@ public class PutFieldInstruction extends Instruction
      * Returns the owner class name.
      * @return The owner class internal name.
      */
+    @Override
     public String getOwnerClass()
     {
         FieldRefItem field = (FieldRefItem) constPool.getItem(fieldIndex);
@@ -204,6 +207,7 @@ public class PutFieldInstruction extends Instruction
      * Returns whether this is a static field access.
      * @return true if PUTSTATIC, false if PUTFIELD.
      */
+    @Override
     public boolean isStatic()
     {
         return type == FieldType.PUTSTATIC;

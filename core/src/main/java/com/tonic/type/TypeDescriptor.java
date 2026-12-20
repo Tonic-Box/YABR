@@ -168,12 +168,20 @@ public class TypeDescriptor
         if (sort == ARRAY)
         {
             String elem = getArrayElementType(descriptor);
-            if (elem != null && elem.startsWith("L"))
+            if (elem.startsWith("L"))
             {
                 return elem.substring(1, elem.length() - 1);
             }
         }
         return null;
+    }
+
+    /**
+     * @return true if this is an object or array type
+     */
+    public boolean isReference()
+    {
+        return sort == OBJECT || sort == ARRAY;
     }
 
     /**

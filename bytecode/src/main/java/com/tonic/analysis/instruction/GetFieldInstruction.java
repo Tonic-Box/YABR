@@ -13,7 +13,7 @@ import java.io.IOException;
 /**
  * Represents the JVM GETFIELD and GETSTATIC instructions.
  */
-public class GetFieldInstruction extends Instruction
+public class GetFieldInstruction extends Instruction implements FieldInsn
 {
     private final FieldType type;
     private final int fieldIndex;
@@ -162,6 +162,7 @@ public class GetFieldInstruction extends Instruction
      * Returns the field name.
      * @return The field name.
      */
+    @Override
     public String getFieldName()
     {
         FieldRefItem field = (FieldRefItem) constPool.getItem(fieldIndex);
@@ -175,6 +176,7 @@ public class GetFieldInstruction extends Instruction
      * Returns the field descriptor.
      * @return The field descriptor.
      */
+    @Override
     public String getFieldDescriptor()
     {
         FieldRefItem field = (FieldRefItem) constPool.getItem(fieldIndex);
@@ -188,6 +190,7 @@ public class GetFieldInstruction extends Instruction
      * Returns the owner class name.
      * @return The owner class internal name.
      */
+    @Override
     public String getOwnerClass()
     {
         FieldRefItem field = (FieldRefItem) constPool.getItem(fieldIndex);
@@ -201,6 +204,7 @@ public class GetFieldInstruction extends Instruction
      * Returns whether this is a static field access.
      * @return true if GETSTATIC, false if GETFIELD.
      */
+    @Override
     public boolean isStatic()
     {
         return type == FieldType.GETSTATIC;

@@ -1,6 +1,7 @@
 package com.tonic.parser;
 
 import com.tonic.parser.attribute.Attribute;
+import com.tonic.type.TypeDescriptor;
 
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -39,6 +40,14 @@ public abstract class MemberEntry
     public String getDesc()
     {
         return desc;
+    }
+
+    /**
+     * @return the descriptor parsed as a type
+     */
+    public TypeDescriptor getTypeDescriptor()
+    {
+        return TypeDescriptor.parse(desc);
     }
 
     /**
