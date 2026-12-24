@@ -19,10 +19,10 @@ Visits class-level elements: constant pool items, attributes, fields, and method
 ### Basic Usage
 
 ```java
-import com.tonic.parser.visitor.AbstractClassVisitor;
-import com.tonic.parser.FieldEntry;
-import com.tonic.parser.MethodEntry;
-import com.tonic.parser.attribute.Attribute;
+import com.tonic.yabr.parser.visitor.AbstractClassVisitor;
+import com.tonic.yabr.parser.FieldEntry;
+import com.tonic.yabr.parser.MethodEntry;
+import com.tonic.yabr.parser.attribute.Attribute;
 
 public class MyClassVisitor extends AbstractClassVisitor
 {
@@ -87,8 +87,8 @@ Visits individual bytecode instructions within a method.
 ### Basic Usage
 
 ```java
-import com.tonic.analysis.visitor.AbstractBytecodeVisitor;
-import com.tonic.analysis.instruction.*;
+import com.tonic.yabr.analysis.visitor.AbstractBytecodeVisitor;
+import com.tonic.yabr.analysis.instruction.*;
 
 public class MyBytecodeVisitor extends AbstractBytecodeVisitor
 {
@@ -209,11 +209,11 @@ Visits SSA-form IR blocks and instructions. This is the highest level of abstrac
 ### Basic Usage
 
 ```java
-import com.tonic.analysis.ssa.visitor.AbstractBlockVisitor;
-import com.tonic.analysis.ssa.cfg.IRBlock;
-import com.tonic.analysis.ssa.ir.IRInstruction;
-import com.tonic.analysis.ssa.ir.PhiInstruction;
-import com.tonic.analysis.ssa.IRPrinter;
+import com.tonic.yabr.analysis.ssa.visitor.AbstractBlockVisitor;
+import com.tonic.yabr.analysis.ssa.cfg.IRBlock;
+import com.tonic.yabr.analysis.ssa.ir.IRInstruction;
+import com.tonic.yabr.analysis.ssa.ir.PhiInstruction;
+import com.tonic.yabr.analysis.ssa.IRPrinter;
 
 public class MyBlockVisitor extends AbstractBlockVisitor
 {
@@ -259,7 +259,7 @@ IRMethod irMethod = visitor.getIRMethod();
 Use `IRPrinter` to format IR instructions as readable strings:
 
 ```java
-import com.tonic.analysis.ssa.IRPrinter;
+import com.tonic.yabr.analysis.ssa.IRPrinter;
 
 // Format single instruction
 String formatted = IRPrinter.format(instruction);

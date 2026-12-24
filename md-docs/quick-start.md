@@ -24,8 +24,8 @@ cd YABR
 ### Loading a Class
 
 ```java
-import com.tonic.parser.ClassPool;
-import com.tonic.parser.ClassFile;
+import com.tonic.yabr.parser.ClassPool;
+import com.tonic.yabr.parser.ClassFile;
 
 // Get the default class pool (includes java.base classes)
 ClassPool classPool = ClassPool.getDefault();
@@ -41,9 +41,9 @@ try (InputStream is = getClass().getResourceAsStream("MyClass.class"))
 ### Creating a New Class
 
 ```java
-import com.tonic.parser.ClassPool;
-import com.tonic.parser.ClassFile;
-import com.tonic.util.AccessBuilder;
+import com.tonic.yabr.parser.ClassPool;
+import com.tonic.yabr.parser.ClassFile;
+import com.tonic.yabr.util.AccessBuilder;
 
 ClassPool classPool = ClassPool.getDefault();
 
@@ -61,7 +61,7 @@ byte[] classBytes = classFile.write();
 ### Adding a Field
 
 ```java
-import com.tonic.parser.FieldEntry;
+import com.tonic.yabr.parser.FieldEntry;
 
 int fieldAccess = new AccessBuilder()
     .setPrivate()
@@ -85,9 +85,9 @@ ClassFactory.generateSetter(classFile, field, false);
 ### Adding a Method
 
 ```java
-import com.tonic.parser.MethodEntry;
-import com.tonic.analysis.Bytecode;
-import com.tonic.util.ReturnType;
+import com.tonic.yabr.parser.MethodEntry;
+import com.tonic.yabr.analysis.Bytecode;
+import com.tonic.yabr.util.ReturnType;
 
 int methodAccess = new AccessBuilder()
     .setPublic()
@@ -119,10 +119,10 @@ YABR includes several demo programs to help you understand the API:
 ./gradlew build
 
 # Run a demo
-java -cp examples/build/classes/java/main com.tonic.demo.TestBlocks
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.TestBlocks
 ```
 
-Available demos in `examples/src/main/java/com/tonic/demo/`:
+Available demos in `examples/src/main/java/com/tonic/yabr/demo/`:
 - `TestBlocks.java` - SSA IR block visitor pattern
 - `TestVisitor.java` - Bytecode-level visitor pattern
 - `TestClassCreation.java` - Creating classes programmatically

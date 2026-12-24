@@ -18,8 +18,8 @@ The Renamer API addresses the challenges of renaming in Java bytecode:
 ## Quick Start
 
 ```java
-import com.tonic.parser.ClassPool;
-import com.tonic.renamer.Renamer;
+import com.tonic.yabr.parser.ClassPool;
+import com.tonic.yabr.renamer.Renamer;
 
 // Load classes
 ClassPool pool = ClassPool.getDefault();
@@ -49,7 +49,7 @@ for (ClassFile cf : pool.getClasses())
 The main entry point for all renaming operations:
 
 ```java
-import com.tonic.renamer.Renamer;
+import com.tonic.yabr.renamer.Renamer;
 
 Renamer renamer = new Renamer(classPool);
 ```
@@ -131,7 +131,7 @@ renamer.mapField("com/example/Data", "value", "D", "doubleValue");
 The Renamer validates all mappings before applying them:
 
 ```java
-import com.tonic.renamer.validation.ValidationResult;
+import com.tonic.yabr.renamer.validation.ValidationResult;
 
 // Validate without applying
 ValidationResult result = renamer.validate();
@@ -185,8 +185,8 @@ renamer.applyUnsafe();
 The Renamer builds a class hierarchy for method resolution:
 
 ```java
-import com.tonic.renamer.hierarchy.ClassHierarchy;
-import com.tonic.renamer.hierarchy.ClassNode;
+import com.tonic.yabr.renamer.hierarchy.ClassHierarchy;
+import com.tonic.yabr.renamer.hierarchy.ClassNode;
 
 // Get the hierarchy
 ClassHierarchy hierarchy = renamer.getHierarchy();
@@ -211,7 +211,7 @@ Set<ClassNode> methodClasses = hierarchy.findMethodHierarchy(
 Query which methods would be affected by a hierarchy rename:
 
 ```java
-import com.tonic.parser.MethodEntry;
+import com.tonic.yabr.parser.MethodEntry;
 
 Set<MethodEntry> overrides = renamer.findOverrides(
     "com/example/Service", "process", "(I)V");
@@ -225,7 +225,7 @@ for (MethodEntry method : overrides)
 ## Package Structure
 
 ```
-com.tonic.renamer/
+com.tonic.yabr.renamer/
 |-- Renamer.java                    # Main API entry point
 |-- RenamerContext.java             # Internal context for operations
 |-- ClassRenamer.java               # Handles class renaming

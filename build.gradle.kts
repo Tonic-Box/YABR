@@ -70,21 +70,21 @@ tasks.register<Javadoc>("docSite") {
         overview = file("doc-assets/overview.html").path
         links("https://docs.oracle.com/en/java/javase/11/docs/api/")
 
-        // Grouped by module. Patterns are exact prefixes rather than one com.tonic.analysis* catch-all,
+        // Grouped by module. Patterns are exact prefixes rather than one com.tonic.yabr.analysis* catch-all,
         // because six modules share that prefix and javadoc would fold them into a single group.
-        group("Class Files", "com.tonic.parser*", "com.tonic.type", "com.tonic.util", "com.tonic.exception")
-        group("Bytecode", "com.tonic.analysis", "com.tonic.analysis.common", "com.tonic.analysis.frame",
-            "com.tonic.analysis.instruction", "com.tonic.analysis.visitor", "com.tonic.builder")
-        group("SSA IR", "com.tonic.analysis.ssa*")
-        group("Decompiler", "com.tonic.analysis.source*")
-        group("Analyses", "com.tonic.analysis.callgraph", "com.tonic.analysis.cpg*",
-            "com.tonic.analysis.dataflow", "com.tonic.analysis.dependency", "com.tonic.analysis.fingerprint*",
-            "com.tonic.analysis.graph*", "com.tonic.analysis.pattern", "com.tonic.analysis.pdg*",
-            "com.tonic.analysis.similarity", "com.tonic.analysis.typeinference", "com.tonic.analysis.xref")
-        group("Execution", "com.tonic.analysis.absexec", "com.tonic.analysis.execution*",
-            "com.tonic.analysis.instrumentation*", "com.tonic.analysis.simulation*", "com.tonic.analysis.verifier*")
-        group("Query", "com.tonic.analysis.query*")
-        group("Renaming", "com.tonic.renamer*")
+        group("Class Files", "com.tonic.yabr.parser*", "com.tonic.yabr.type", "com.tonic.yabr.util", "com.tonic.yabr.exception")
+        group("Bytecode", "com.tonic.yabr.analysis", "com.tonic.yabr.analysis.common", "com.tonic.yabr.analysis.frame",
+            "com.tonic.yabr.analysis.instruction", "com.tonic.yabr.analysis.visitor", "com.tonic.yabr.builder")
+        group("SSA IR", "com.tonic.yabr.analysis.ssa*")
+        group("Decompiler", "com.tonic.yabr.analysis.source*")
+        group("Analyses", "com.tonic.yabr.analysis.callgraph", "com.tonic.yabr.analysis.cpg*",
+            "com.tonic.yabr.analysis.dataflow", "com.tonic.yabr.analysis.dependency", "com.tonic.yabr.analysis.fingerprint*",
+            "com.tonic.yabr.analysis.graph*", "com.tonic.yabr.analysis.pattern", "com.tonic.yabr.analysis.pdg*",
+            "com.tonic.yabr.analysis.similarity", "com.tonic.yabr.analysis.typeinference", "com.tonic.yabr.analysis.xref")
+        group("Execution", "com.tonic.yabr.analysis.absexec", "com.tonic.yabr.analysis.execution*",
+            "com.tonic.yabr.analysis.instrumentation*", "com.tonic.yabr.analysis.simulation*", "com.tonic.yabr.analysis.verifier*")
+        group("Query", "com.tonic.yabr.analysis.query*")
+        group("Renaming", "com.tonic.yabr.renamer*")
     }
 
     doFirst {

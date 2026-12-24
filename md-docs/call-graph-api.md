@@ -2,16 +2,16 @@
 
 # Call Graph API
 
-The Call Graph API (`com.tonic.analysis.callgraph`) builds a graph of method invocations across all classes in a ClassPool.
+The Call Graph API (`com.tonic.yabr.analysis.callgraph`) builds a graph of method invocations across all classes in a ClassPool.
 
 ---
 
 ## Building a Call Graph
 
 ```java
-import com.tonic.analysis.callgraph.CallGraph;
-import com.tonic.analysis.callgraph.MethodReference;
-import com.tonic.parser.ClassPool;
+import com.tonic.yabr.analysis.callgraph.CallGraph;
+import com.tonic.yabr.analysis.callgraph.MethodReference;
+import com.tonic.yabr.parser.ClassPool;
 
 ClassPool pool = ClassPool.getDefault();
 CallGraph cg = CallGraph.build(pool);

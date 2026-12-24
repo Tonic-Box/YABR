@@ -2,7 +2,7 @@
 
 # Query API
 
-The Query API (`com.tonic.analysis.query`) provides a composable query language for searching loaded
+The Query API (`com.tonic.yabr.analysis.query`) provides a composable query language for searching loaded
 bytecode. A textual query is parsed into a `Query` AST, planned into a static pre-filter, and
 executed over a `ClassPool`, yielding navigable result rows. Queries range from simple structural
 matches (`FIND methods WHERE HAS call WHERE (name == "println")`) to SSA/data-flow predicates
@@ -16,9 +16,9 @@ documents the query syntax itself.
 ## Quick Start
 
 ```java
-import com.tonic.analysis.query.exec.QueryService;
-import com.tonic.analysis.query.planner.QueryMatch;
-import com.tonic.parser.ClassPool;
+import com.tonic.yabr.analysis.query.exec.QueryService;
+import com.tonic.yabr.analysis.query.planner.QueryMatch;
+import com.tonic.yabr.parser.ClassPool;
 
 ClassPool pool = ClassPool.getDefault();
 QueryService service = new QueryService(pool);
@@ -106,11 +106,11 @@ QueryService.QueryConfig config = QueryService.QueryConfig.builder()
 `QueryService` is a thin facade over three stages you can drive directly:
 
 ```java
-import com.tonic.analysis.query.parser.QueryParser;
-import com.tonic.analysis.query.planner.QueryPlanner;
-import com.tonic.analysis.query.planner.ProbePlan;
-import com.tonic.analysis.query.exec.QueryBatchRunner;
-import com.tonic.analysis.query.ast.Query;
+import com.tonic.yabr.analysis.query.parser.QueryParser;
+import com.tonic.yabr.analysis.query.planner.QueryPlanner;
+import com.tonic.yabr.analysis.query.planner.ProbePlan;
+import com.tonic.yabr.analysis.query.exec.QueryBatchRunner;
+import com.tonic.yabr.analysis.query.ast.Query;
 
 Query query = new QueryParser().parse(queryText);     // throws ParseException
 ProbePlan plan = new QueryPlanner().plan(query);      // static pre-filter

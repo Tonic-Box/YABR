@@ -94,7 +94,7 @@ bootstraps survive constant-pool-mutating edits rather than corrupting as opaque
 To decompile an entire class file to Java source, use `ClassDecompiler`:
 
 ```java
-import com.tonic.analysis.source.decompile.ClassDecompiler;
+import com.tonic.yabr.analysis.source.decompile.ClassDecompiler;
 
 String source = ClassDecompiler.decompile(cf);
 ```
@@ -105,14 +105,14 @@ spans, and the `Decompile` / `JarDecompiler` demos, see the [Decompiler API](dec
 ### Recovering AST from Bytecode
 
 ```java
-import com.tonic.analysis.source.ast.stmt.BlockStmt;
-import com.tonic.analysis.source.emit.SourceEmitter;
-import com.tonic.analysis.source.recovery.MethodRecoverer;
-import com.tonic.analysis.ssa.SSA;
-import com.tonic.analysis.ssa.cfg.IRMethod;
-import com.tonic.parser.ClassFile;
-import com.tonic.parser.ClassPool;
-import com.tonic.parser.MethodEntry;
+import com.tonic.yabr.analysis.source.ast.stmt.BlockStmt;
+import com.tonic.yabr.analysis.source.emit.SourceEmitter;
+import com.tonic.yabr.analysis.source.recovery.MethodRecoverer;
+import com.tonic.yabr.analysis.ssa.SSA;
+import com.tonic.yabr.analysis.ssa.cfg.IRMethod;
+import com.tonic.yabr.parser.ClassFile;
+import com.tonic.yabr.parser.ClassPool;
+import com.tonic.yabr.parser.MethodEntry;
 
 // 1. Load the class
 ClassPool pool = ClassPool.getDefault();
@@ -133,8 +133,8 @@ System.out.println(SourceEmitter.emit(ast));
 ### Emitting Source Code
 
 ```java
-import com.tonic.analysis.source.emit.SourceEmitter;
-import com.tonic.analysis.source.emit.SourceEmitterConfig;
+import com.tonic.yabr.analysis.source.emit.SourceEmitter;
+import com.tonic.yabr.analysis.source.emit.SourceEmitterConfig;
 
 // Simple emission
 String source = SourceEmitter.emit(statement);
@@ -155,7 +155,7 @@ String formatted = SourceEmitter.emit(statement, config);
 For debugging, `ASTPrinter` formats AST nodes as structured trees (similar to `IRPrinter` for SSA IR):
 
 ```java
-import com.tonic.analysis.source.ast.ASTPrinter;
+import com.tonic.yabr.analysis.source.ast.ASTPrinter;
 
 // Format any AST node
 String tree = ASTPrinter.format(statement);
@@ -211,8 +211,8 @@ The printer handles all node types:
 AST nodes are mutable. You can traverse and modify them using traditional iteration or the built-in traversal API:
 
 ```java
-import com.tonic.analysis.source.ast.expr.LiteralExpr;
-import com.tonic.analysis.source.ast.stmt.*;
+import com.tonic.yabr.analysis.source.ast.expr.LiteralExpr;
+import com.tonic.yabr.analysis.source.ast.stmt.*;
 
 // Traditional traversal
 void mutateBlock(BlockStmt block)
@@ -296,7 +296,7 @@ IfStmt ifStmt = new IfStmt(condition, thenBranch)
 #### Clone, Replace, and Remove
 
 ```java
-import com.tonic.analysis.source.ast.ASTMutations;
+import com.tonic.yabr.analysis.source.ast.ASTMutations;
 
 // Deep clone a subtree
 BinaryExpr copy = ASTMutations.deepClone(original);
@@ -319,7 +319,7 @@ boolean success = stmt.remove();
 Use the factory for convenient node creation:
 
 ```java
-import com.tonic.analysis.source.ast.ASTFactory;
+import com.tonic.yabr.analysis.source.ast.ASTFactory;
 
 // Literals
 LiteralExpr intLit = ASTFactory.intLit(42);
@@ -345,7 +345,7 @@ VarDeclStmt decl = ASTFactory.varDecl(PrimitiveSourceType.INT, "count", ASTFacto
 ### Lowering AST to Bytecode
 
 ```java
-import com.tonic.analysis.source.lower.ASTLowerer;
+import com.tonic.yabr.analysis.source.lower.ASTLowerer;
 
 // After mutating the AST, lower back to IR
 ASTLowerer lowerer = new ASTLowerer(cf.getConstPool(), classPool);
@@ -411,7 +411,7 @@ byte[] bytes = cf.write();
 ### Type System
 
 ```java
-import com.tonic.analysis.source.ast.type.*;
+import com.tonic.yabr.analysis.source.ast.type.*;
 
 // Primitive types
 PrimitiveSourceType intType = PrimitiveSourceType.INT;
@@ -438,7 +438,7 @@ String javaType = sourceType.toJavaSource();  // "int[]", "String", etc.
 For complex Java type constructs:
 
 ```java
-import com.tonic.analysis.source.ast.type.*;
+import com.tonic.yabr.analysis.source.ast.type.*;
 
 // Generic types: List<String>, Map<K, V>
 GenericSourceType listOfString = new GenericSourceType(
@@ -472,7 +472,7 @@ UnionSourceType union = new UnionSourceType(
 Utility methods for type operations:
 
 ```java
-import com.tonic.analysis.source.ast.type.TypeUtils;
+import com.tonic.yabr.analysis.source.ast.type.TypeUtils;
 
 // Type checks
 TypeUtils.isNumeric(type);       // int, long, float, double, byte, short, char
@@ -504,8 +504,8 @@ SourceType raw = TypeUtils.getRawType(genericType);
 The main entry point for AST recovery:
 
 ```java
-import com.tonic.analysis.source.recovery.MethodRecoverer;
-import com.tonic.analysis.source.recovery.NameRecoveryStrategy;
+import com.tonic.yabr.analysis.source.recovery.MethodRecoverer;
+import com.tonic.yabr.analysis.source.recovery.NameRecoveryStrategy;
 
 // Simple recovery
 BlockStmt ast = MethodRecoverer.recoverMethod(irMethod, methodEntry);
@@ -542,10 +542,10 @@ LoopAnalysis loops = recoverer.getLoopAnalysis();
 Converts AST back to SSA IR:
 
 ```java
-import com.tonic.analysis.source.lower.ASTLowerer;
-import com.tonic.analysis.source.parser.JavaParser;
-import com.tonic.analysis.source.ast.decl.CompilationUnit;
-import com.tonic.analysis.source.ast.decl.ClassDecl;
+import com.tonic.yabr.analysis.source.lower.ASTLowerer;
+import com.tonic.yabr.analysis.source.parser.JavaParser;
+import com.tonic.yabr.analysis.source.ast.decl.CompilationUnit;
+import com.tonic.yabr.analysis.source.ast.decl.ClassDecl;
 
 // Create lowerer with ClassPool for type resolution
 ASTLowerer lowerer = new ASTLowerer(constPool, classPool);
@@ -621,9 +621,9 @@ exitBlock: ...
 ### SourceEmitter
 
 ```java
-import com.tonic.analysis.source.emit.SourceEmitter;
-import com.tonic.analysis.source.emit.SourceEmitterConfig;
-import com.tonic.analysis.source.emit.IndentingWriter;
+import com.tonic.yabr.analysis.source.emit.SourceEmitter;
+import com.tonic.yabr.analysis.source.emit.SourceEmitterConfig;
+import com.tonic.yabr.analysis.source.emit.IndentingWriter;
 
 // Emit to string
 String source = SourceEmitter.emit(statement);
@@ -660,15 +660,15 @@ SourceEmitterConfig compact = SourceEmitterConfig.compact();
 This example demonstrates the full transformation pipeline:
 
 ```java
-import com.tonic.analysis.source.ast.expr.*;
-import com.tonic.analysis.source.ast.stmt.*;
-import com.tonic.analysis.source.emit.SourceEmitter;
-import com.tonic.analysis.source.lower.ASTLowerer;
-import com.tonic.analysis.source.recovery.MethodRecoverer;
-import com.tonic.analysis.ssa.SSA;
-import com.tonic.analysis.ssa.cfg.IRMethod;
-import com.tonic.parser.*;
-import com.tonic.util.ClassFileUtil;
+import com.tonic.yabr.analysis.source.ast.expr.*;
+import com.tonic.yabr.analysis.source.ast.stmt.*;
+import com.tonic.yabr.analysis.source.emit.SourceEmitter;
+import com.tonic.yabr.analysis.source.lower.ASTLowerer;
+import com.tonic.yabr.analysis.source.recovery.MethodRecoverer;
+import com.tonic.yabr.analysis.ssa.SSA;
+import com.tonic.yabr.analysis.ssa.cfg.IRMethod;
+import com.tonic.yabr.parser.*;
+import com.tonic.yabr.util.ClassFileUtil;
 
 public class ASTRoundtrip
 {
@@ -763,8 +763,8 @@ public class ASTRoundtrip
 The AST system supports the visitor pattern:
 
 ```java
-import com.tonic.analysis.source.visitor.SourceVisitor;
-import com.tonic.analysis.source.visitor.AbstractSourceVisitor;
+import com.tonic.yabr.analysis.source.visitor.SourceVisitor;
+import com.tonic.yabr.analysis.source.visitor.AbstractSourceVisitor;
 
 // Implement a visitor
 public class LiteralCounter extends AbstractSourceVisitor<Integer>
@@ -811,7 +811,7 @@ AST transforms operate on the recovered AST to improve output readability. Unlik
 ### ASTTransform Interface
 
 ```java
-package com.tonic.analysis.source.ast.transform;
+package com.tonic.yabr.analysis.source.ast.transform;
 
 public interface ASTTransform
 {
@@ -827,7 +827,7 @@ The `transform` method modifies the block in place and returns `true` if any cha
 The `ControlFlowSimplifier` applies multiple cleanup passes to improve decompiled output quality:
 
 ```java
-import com.tonic.analysis.source.ast.transform.ControlFlowSimplifier;
+import com.tonic.yabr.analysis.source.ast.transform.ControlFlowSimplifier;
 
 ControlFlowSimplifier simplifier = new ControlFlowSimplifier();
 boolean changed = simplifier.transform(methodBody);
@@ -984,7 +984,7 @@ On obfuscated code, the ControlFlowSimplifier achieves:
 `NodeList<T>` is a specialized list that automatically manages parent-child relationships:
 
 ```java
-import com.tonic.analysis.source.ast.NodeList;
+import com.tonic.yabr.analysis.source.ast.NodeList;
 
 // Create a NodeList owned by a block
 NodeList<Statement> statements = new NodeList<>(blockStmt);
@@ -1021,7 +1021,7 @@ NodeList is used internally by:
 The validation framework checks AST integrity:
 
 ```java
-import com.tonic.analysis.source.ast.validation.*;
+import com.tonic.yabr.analysis.source.ast.validation.*;
 
 // Create and configure validator
 ASTValidator validator = new ASTValidator()
@@ -1056,7 +1056,7 @@ if (result.hasWarnings())
 For focused parent-child validation:
 
 ```java
-import com.tonic.analysis.source.ast.validation.StructuralValidator;
+import com.tonic.yabr.analysis.source.ast.validation.StructuralValidator;
 
 StructuralValidator validator = new StructuralValidator();
 List<ValidationError> errors = validator.validate(rootNode);

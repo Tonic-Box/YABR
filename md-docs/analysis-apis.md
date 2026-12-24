@@ -300,7 +300,7 @@ List<QueryMatch> matches = result.results();
 
 ## Demo Programs
 
-Runnable demos are in `examples/src/main/java/com/tonic/demo/`:
+Runnable demos are in `examples/src/main/java/com/tonic/yabr/demo/`:
 
 | Demo | Description |
 |------|-------------|
@@ -315,13 +315,13 @@ Runnable demos are in `examples/src/main/java/com/tonic/demo/`:
 Run with:
 
 ```bash
-java -cp examples/build/classes/java/main com.tonic.demo.CallGraphDemo
-java -cp examples/build/classes/java/main com.tonic.demo.DependencyDemo
-java -cp examples/build/classes/java/main com.tonic.demo.TypeInferenceDemo
-java -cp examples/build/classes/java/main com.tonic.demo.PatternSearchDemo
-java -cp examples/build/classes/java/main com.tonic.demo.InstrumentationDemo
-java -cp examples/build/classes/java/main com.tonic.demo.SimulationDemo
-java -cp examples/build/classes/java/main com.tonic.demo.ExecutionDemo
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.CallGraphDemo
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.DependencyDemo
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.TypeInferenceDemo
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.PatternSearchDemo
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.InstrumentationDemo
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.SimulationDemo
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.ExecutionDemo
 ```
 
 ---

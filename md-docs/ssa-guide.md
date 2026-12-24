@@ -49,10 +49,10 @@ The pipeline has three stages:
 ### The SSA Class
 
 ```java
-import com.tonic.analysis.ssa.SSA;
-import com.tonic.analysis.ssa.cfg.IRMethod;
-import com.tonic.parser.ConstPool;
-import com.tonic.parser.MethodEntry;
+import com.tonic.yabr.analysis.ssa.SSA;
+import com.tonic.yabr.analysis.ssa.cfg.IRMethod;
+import com.tonic.yabr.parser.ConstPool;
+import com.tonic.yabr.parser.MethodEntry;
 
 ConstPool cp = classFile.getConstPool();
 SSA ssa = new SSA(cp);
@@ -336,7 +336,7 @@ phi.addIncoming(predecessorBlock, value);
 Format IR for debugging:
 
 ```java
-import com.tonic.analysis.ssa.IRPrinter;
+import com.tonic.yabr.analysis.ssa.IRPrinter;
 
 // Format single instruction
 System.out.println(IRPrinter.format(instruction));
@@ -356,10 +356,10 @@ System.out.println(IRPrinter.format(irMethod));
 ## Example: Analyzing a Method
 
 ```java
-import com.tonic.analysis.ssa.SSA;
-import com.tonic.analysis.ssa.IRPrinter;
-import com.tonic.analysis.ssa.cfg.*;
-import com.tonic.analysis.ssa.ir.*;
+import com.tonic.yabr.analysis.ssa.SSA;
+import com.tonic.yabr.analysis.ssa.IRPrinter;
+import com.tonic.yabr.analysis.ssa.cfg.*;
+import com.tonic.yabr.analysis.ssa.ir.*;
 
 public void analyzeMethod(MethodEntry method)
 {
@@ -430,7 +430,7 @@ public void optimizeMethod(MethodEntry method)
 ## Integration with Visitors
 
 ```java
-import com.tonic.analysis.ssa.visitor.AbstractBlockVisitor;
+import com.tonic.yabr.analysis.ssa.visitor.AbstractBlockVisitor;
 
 public class IRAnalyzer extends AbstractBlockVisitor
 {

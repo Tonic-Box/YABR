@@ -3,7 +3,7 @@
 # Architecture Overview
 
 YABR is a Java bytecode library built as a set of Gradle subprojects whose dependencies form an
-acyclic layering. Each subproject owns a slice of the `com.tonic` package space; the build forbids
+acyclic layering. Each subproject owns a slice of the `com.tonic.yabr` package space; the build forbids
 upward or cyclic dependencies, so the layering cannot decay. All subprojects are merged into a
 single published artifact (`com.tonic:YABR`), so consumers depend on one jar.
 

@@ -54,10 +54,10 @@ Synthesized temporaries that the lowerer emits for multi-step expansions are **f
 ## Quick Start
 
 ```java
-import com.tonic.analysis.ssa.SSA;
-import com.tonic.analysis.ssa.cfg.IRMethod;
-import com.tonic.analysis.ssa.llvm.LlvmLowering;
-import com.tonic.analysis.ssa.llvm.lift.LlvmLifter;
+import com.tonic.yabr.analysis.ssa.SSA;
+import com.tonic.yabr.analysis.ssa.cfg.IRMethod;
+import com.tonic.yabr.analysis.ssa.llvm.LlvmLowering;
+import com.tonic.yabr.analysis.ssa.llvm.lift.LlvmLifter;
 
 ConstPool cp = classFile.getConstPool();
 
@@ -146,14 +146,14 @@ The lifter is a two-pass construction over the LLVM text:
 
 ## Demo
 
-`com.tonic.demo.LlvmRoundTripDemo` shows the round-trip:
+`com.tonic.yabr.demo.LlvmRoundTripDemo` shows the round-trip:
 
 ```bash
 # Built-in add() method - lowers, lifts, re-lowers, checks equality
-java -cp examples/build/classes/java/main com.tonic.demo.LlvmRoundTripDemo
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.LlvmRoundTripDemo
 
 # A class file - lowers and lifts each method
-java -cp examples/build/classes/java/main com.tonic.demo.LlvmRoundTripDemo MyClass.class
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.LlvmRoundTripDemo MyClass.class
 ```
 
 If `opt` is installed the demo also runs `opt -O2 -S` and prints the lifted, optimized IR.

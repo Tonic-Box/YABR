@@ -293,7 +293,7 @@ if (code != null)
 all of them:
 
 ```java
-import com.tonic.analysis.DisassemblyOptions;
+import com.tonic.yabr.analysis.DisassemblyOptions;
 
 CodeAttribute code = method.getCodeAttribute();
 

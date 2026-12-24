@@ -2,15 +2,15 @@
 
 # Dependency Analysis API
 
-The Dependency Analysis API (`com.tonic.analysis.dependency`) tracks class-level dependencies by scanning constant pools.
+The Dependency Analysis API (`com.tonic.yabr.analysis.dependency`) tracks class-level dependencies by scanning constant pools.
 
 ---
 
 ## Building a Dependency Graph
 
 ```java
-import com.tonic.analysis.dependency.DependencyAnalyzer;
-import com.tonic.parser.ClassPool;
+import com.tonic.yabr.analysis.dependency.DependencyAnalyzer;
+import com.tonic.yabr.parser.ClassPool;
 
 ClassPool pool = ClassPool.getDefault();
 DependencyAnalyzer deps = new DependencyAnalyzer(pool);

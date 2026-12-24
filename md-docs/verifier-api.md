@@ -19,10 +19,10 @@ Verification is organized into four dimensions, each independently toggleable:
 ## Quick Start
 
 ```java
-import com.tonic.analysis.verifier.Verifier;
-import com.tonic.analysis.verifier.VerificationResult;
-import com.tonic.parser.ClassPool;
-import com.tonic.parser.ClassFile;
+import com.tonic.yabr.analysis.verifier.Verifier;
+import com.tonic.yabr.analysis.verifier.VerificationResult;
+import com.tonic.yabr.parser.ClassPool;
+import com.tonic.yabr.parser.ClassFile;
 
 ClassPool pool = ClassPool.getDefault();
 ClassFile cf = pool.loadClass(inputStream);
@@ -73,7 +73,7 @@ Verifier verifier = Verifier.builder()
 **Full config:**
 
 ```java
-import com.tonic.analysis.verifier.VerifierConfig;
+import com.tonic.yabr.analysis.verifier.VerifierConfig;
 
 VerifierConfig config = VerifierConfig.builder()
     .verifyStructure(true)
@@ -160,7 +160,7 @@ err.getSeverity();        // Severity.ERROR / WARNING
 ## Under the Hood
 
 The four dimensions are implemented by dedicated verifiers under
-`com.tonic.analysis.verifier`:
+`com.tonic.yabr.analysis.verifier`:
 
 - `structural.StructuralVerifier` - opcode/operand/constant-pool well-formedness
 - `type.TypeVerifier` - abstract type checking over the operand stack and locals

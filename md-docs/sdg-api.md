@@ -2,16 +2,16 @@
 
 # System Dependence Graph (SDG) API
 
-The SDG API (`com.tonic.analysis.pdg.sdg`) provides interprocedural program dependence analysis for whole-program slicing and security analysis across method boundaries.
+The SDG API (`com.tonic.yabr.analysis.pdg.sdg`) provides interprocedural program dependence analysis for whole-program slicing and security analysis across method boundaries.
 
 ---
 
 ## Building an SDG
 
 ```java
-import com.tonic.analysis.pdg.sdg.SDG;
-import com.tonic.analysis.pdg.sdg.SDGBuilder;
-import com.tonic.analysis.callgraph.CallGraph;
+import com.tonic.yabr.analysis.pdg.sdg.SDG;
+import com.tonic.yabr.analysis.pdg.sdg.SDGBuilder;
+import com.tonic.yabr.analysis.callgraph.CallGraph;
 
 // Build call graph first
 CallGraph callGraph = CallGraph.build(classPool);
@@ -57,7 +57,7 @@ Summary edges enable efficient slicing by summarizing the effect of called proce
 ## Querying the SDG
 
 ```java
-import com.tonic.analysis.pdg.sdg.node.*;
+import com.tonic.yabr.analysis.pdg.sdg.node.*;
 
 // Get all entry nodes (one per method)
 List<SDGEntryNode> entries = sdg.getEntryNodes();
@@ -85,8 +85,8 @@ Collection<PDGNode> allNodes = sdg.getAllNodes();
 ## Interprocedural Slicing
 
 ```java
-import com.tonic.analysis.pdg.sdg.slice.SDGSlicer;
-import com.tonic.analysis.pdg.slice.SliceResult;
+import com.tonic.yabr.analysis.pdg.sdg.slice.SDGSlicer;
+import com.tonic.yabr.analysis.pdg.slice.SliceResult;
 
 SDGSlicer slicer = new SDGSlicer(sdg);
 
@@ -130,8 +130,8 @@ Summary edges allow efficient slicing without repeatedly analyzing callees.
 ## Printing SDGs
 
 ```java
-import com.tonic.analysis.graph.print.SDGPrinter;
-import com.tonic.analysis.graph.print.GraphPrinterConfig;
+import com.tonic.yabr.analysis.graph.print.SDGPrinter;
+import com.tonic.yabr.analysis.graph.print.GraphPrinterConfig;
 
 SDGPrinter printer = new SDGPrinter();
 String output = printer.print(sdg);
@@ -146,8 +146,8 @@ System.out.println(verbose.print(sdg));
 ## DOT Export (Graphviz)
 
 ```java
-import com.tonic.analysis.graph.export.SDGDOTExporter;
-import com.tonic.analysis.graph.export.DOTExporterConfig;
+import com.tonic.yabr.analysis.graph.export.SDGDOTExporter;
+import com.tonic.yabr.analysis.graph.export.DOTExporterConfig;
 
 SDGDOTExporter exporter = new SDGDOTExporter();
 String dot = exporter.export(sdg);

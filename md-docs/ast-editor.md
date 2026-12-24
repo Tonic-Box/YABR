@@ -17,9 +17,9 @@ The AST Editor operates at the source AST level and provides:
 ## Quick Start
 
 ```java
-import com.tonic.analysis.source.editor.ASTEditor;
-import com.tonic.analysis.source.editor.Replacement;
-import com.tonic.analysis.source.ast.stmt.BlockStmt;
+import com.tonic.yabr.analysis.source.editor.ASTEditor;
+import com.tonic.yabr.analysis.source.editor.Replacement;
+import com.tonic.yabr.analysis.source.ast.stmt.BlockStmt;
 
 // Get method body AST (from recovery or construction)
 BlockStmt methodBody = ...;
@@ -51,8 +51,8 @@ editor.apply();
 The main entry point for AST editing:
 
 ```java
-import com.tonic.analysis.source.editor.ASTEditor;
-import com.tonic.analysis.source.ast.stmt.BlockStmt;
+import com.tonic.yabr.analysis.source.editor.ASTEditor;
+import com.tonic.yabr.analysis.source.ast.stmt.BlockStmt;
 
 // Full constructor
 ASTEditor editor = new ASTEditor(methodBody, methodName, descriptor, ownerClass);
@@ -126,7 +126,7 @@ editor.onArrayAccess((ctx, access, accessType) -> {
 The array access handler provides context about whether the access is a read or store:
 
 ```java
-import com.tonic.analysis.source.editor.handler.ArrayAccessHandler.ArrayAccessType;
+import com.tonic.yabr.analysis.source.editor.handler.ArrayAccessHandler.ArrayAccessType;
 
 // Handle all array accesses
 editor.onArrayAccess((ctx, access, accessType) -> {
@@ -203,8 +203,8 @@ editor.onAssignment((ctx, assignment) -> {
 Use predicates for flexible filtering:
 
 ```java
-import com.tonic.analysis.source.editor.matcher.ExprMatcher;
-import com.tonic.analysis.source.editor.matcher.StmtMatcher;
+import com.tonic.yabr.analysis.source.editor.matcher.ExprMatcher;
+import com.tonic.yabr.analysis.source.editor.matcher.StmtMatcher;
 
 // Expression matchers
 editor.onExpr(ExprMatcher.methodCall("println"), (ctx, expr) -> {
@@ -231,7 +231,7 @@ editor.onStmt(StmtMatcher.anyLoop(), (ctx, stmt) -> {
 ### Replacement Types
 
 ```java
-import com.tonic.analysis.source.editor.Replacement;
+import com.tonic.yabr.analysis.source.editor.Replacement;
 
 // Keep the original (no change)
 return Replacement.keep();
@@ -340,7 +340,7 @@ Build new AST nodes programmatically. You can use either the context factory or 
 ASTFactory factory = ctx.factory();
 
 // Or use the static ASTFactory directly
-import com.tonic.analysis.source.ast.ASTFactory;
+import com.tonic.yabr.analysis.source.ast.ASTFactory;
 LiteralExpr lit = ASTFactory.intLit(42);
 BinaryExpr sum = ASTFactory.add(left, right);
 
@@ -409,7 +409,7 @@ VarDeclStmt varDecl = factory.varDecl("int", "x", factory.intLiteral(0));
 ### ExprMatcher
 
 ```java
-import com.tonic.analysis.source.editor.matcher.ExprMatcher;
+import com.tonic.yabr.analysis.source.editor.matcher.ExprMatcher;
 
 // Method call matchers
 ExprMatcher m1 = ExprMatcher.methodCall("println");
@@ -459,7 +459,7 @@ ExprMatcher none = ExprMatcher.none();
 ### StmtMatcher
 
 ```java
-import com.tonic.analysis.source.editor.matcher.StmtMatcher;
+import com.tonic.yabr.analysis.source.editor.matcher.StmtMatcher;
 
 // Return matchers
 StmtMatcher s1 = StmtMatcher.returnStmt();
@@ -508,7 +508,7 @@ StmtMatcher negated = s1.not();
 Simplified API for expression-focused editing:
 
 ```java
-import com.tonic.analysis.source.editor.ExpressionEditor;
+import com.tonic.yabr.analysis.source.editor.ExpressionEditor;
 
 ExpressionEditor editor = new ExpressionEditor(methodBody, "test", "()V", "com/example/Test");
 
@@ -545,7 +545,7 @@ editor.apply();
 Simplified API for statement-focused editing:
 
 ```java
-import com.tonic.analysis.source.editor.StatementEditor;
+import com.tonic.yabr.analysis.source.editor.StatementEditor;
 
 StatementEditor editor = new StatementEditor(methodBody, "test", "()V", "com/example/Test");
 
@@ -576,7 +576,7 @@ editor.apply();
 ## Package Structure
 
 ```
-com.tonic.analysis.source.editor/
+com.tonic.yabr.analysis.source.editor/
 |-- ASTEditor.java                  # Main orchestrating class
 |-- ExpressionEditor.java           # Expression-focused convenience API
 |-- StatementEditor.java            # Statement-focused convenience API

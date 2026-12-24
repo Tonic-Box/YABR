@@ -2,16 +2,16 @@
 
 # Cross-References (Xref) API
 
-The Cross-References API (`com.tonic.analysis.xref`) tracks all references to and from classes, methods, and fields. It answers questions like "who calls this method?" and "what does this method call?"
+The Cross-References API (`com.tonic.yabr.analysis.xref`) tracks all references to and from classes, methods, and fields. It answers questions like "who calls this method?" and "what does this method call?"
 
 ---
 
 ## Building the Xref Database
 
 ```java
-import com.tonic.analysis.xref.XrefBuilder;
-import com.tonic.analysis.xref.XrefDatabase;
-import com.tonic.parser.ClassPool;
+import com.tonic.yabr.analysis.xref.XrefBuilder;
+import com.tonic.yabr.analysis.xref.XrefDatabase;
+import com.tonic.yabr.parser.ClassPool;
 
 ClassPool pool = ClassPool.getDefault();
 XrefBuilder builder = new XrefBuilder(pool);
@@ -29,8 +29,8 @@ System.out.println(db.getSummary());
 ## Querying Incoming References (Who References This?)
 
 ```java
-import com.tonic.analysis.xref.Xref;
-import com.tonic.analysis.xref.MethodReference;
+import com.tonic.yabr.analysis.xref.Xref;
+import com.tonic.yabr.analysis.xref.MethodReference;
 
 // Find all references TO a class
 Set<Xref> refsToString = db.getRefsToClass("java/lang/String");
@@ -100,7 +100,7 @@ for (Xref ref : outgoing)
 ## Filtering by Reference Type
 
 ```java
-import com.tonic.analysis.xref.XrefType;
+import com.tonic.yabr.analysis.xref.XrefType;
 
 // Get only method calls
 Set<Xref> methodCalls = db.getRefsByType(XrefType.METHOD_CALL);

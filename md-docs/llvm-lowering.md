@@ -57,9 +57,9 @@ References are opaque `ptr`; class/field/method identities are interned C-string
 ## Quick Start
 
 ```java
-import com.tonic.analysis.ssa.SSA;
-import com.tonic.analysis.ssa.cfg.IRMethod;
-import com.tonic.analysis.ssa.llvm.LlvmLowering;
+import com.tonic.yabr.analysis.ssa.SSA;
+import com.tonic.yabr.analysis.ssa.cfg.IRMethod;
+import com.tonic.yabr.analysis.ssa.llvm.LlvmLowering;
 
 ConstPool cp = classFile.getConstPool();
 IRMethod ir = new SSA(cp).lift(method);
@@ -237,10 +237,10 @@ All `define`s share one set of `declare`s, and intra-module callees are resolved
 
 ## Demo
 
-`com.tonic.demo.LlvmLoweringDemo` loads a class file, lifts each method, and prints the lowered LLVM IR (reporting the methods it skips as out of subset):
+`com.tonic.yabr.demo.LlvmLoweringDemo` loads a class file, lifts each method, and prints the lowered LLVM IR (reporting the methods it skips as out of subset):
 
 ```bash
-java -cp examples/build/classes/java/main com.tonic.demo.LlvmLoweringDemo MyClass.class
+java -cp examples/build/classes/java/main com.tonic.yabr.demo.LlvmLoweringDemo MyClass.class
 ```
 
 ## Extending past the subset

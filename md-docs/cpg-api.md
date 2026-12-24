@@ -2,15 +2,15 @@
 
 # Code Property Graph (CPG) API
 
-The CPG API (`com.tonic.analysis.cpg`) provides a unified graph representation combining AST, CFG, and PDG information for comprehensive program analysis and security vulnerability detection.
+The CPG API (`com.tonic.yabr.analysis.cpg`) provides a unified graph representation combining AST, CFG, and PDG information for comprehensive program analysis and security vulnerability detection.
 
 ---
 
 ## Building a CPG
 
 ```java
-import com.tonic.analysis.cpg.CodePropertyGraph;
-import com.tonic.analysis.cpg.CPGBuilder;
+import com.tonic.yabr.analysis.cpg.CodePropertyGraph;
+import com.tonic.yabr.analysis.cpg.CPGBuilder;
 
 // Basic CPG (CFG edges only)
 CodePropertyGraph cpg = CPGBuilder.forClassPool(classPool).build();
@@ -96,7 +96,7 @@ System.out.println(cpg);  // CPG[1234 nodes, 5678 edges, 42 methods]
 The CPG provides a powerful fluent query API similar to graph query languages:
 
 ```java
-import com.tonic.analysis.cpg.query.CPGQuery;
+import com.tonic.yabr.analysis.cpg.query.CPGQuery;
 
 // Get all methods
 List<CPGNode> methods = cpg.query().methods().toList();
@@ -220,7 +220,7 @@ List<String> names = query.map(n -> n.getLabel()).toList();
 ## Taint Analysis
 
 ```java
-import com.tonic.analysis.cpg.taint.*;
+import com.tonic.yabr.analysis.cpg.taint.*;
 
 TaintQuery taint = new TaintQuery(cpg)
     .withDefaultSources()   // HTTP params, file reads, etc.
@@ -273,8 +273,8 @@ TaintQuery taint = new TaintQuery(cpg)
 ## Printing CPGs
 
 ```java
-import com.tonic.analysis.graph.print.CPGPrinter;
-import com.tonic.analysis.graph.print.GraphPrinterConfig;
+import com.tonic.yabr.analysis.graph.print.CPGPrinter;
+import com.tonic.yabr.analysis.graph.print.GraphPrinterConfig;
 
 CPGPrinter printer = new CPGPrinter();
 String output = printer.print(cpg);
@@ -291,7 +291,7 @@ CPGPrinter minimal = new CPGPrinter(GraphPrinterConfig.minimal());
 ## DOT Export (Graphviz)
 
 ```java
-import com.tonic.analysis.graph.export.CPGDOTExporter;
+import com.tonic.yabr.analysis.graph.export.CPGDOTExporter;
 
 CPGDOTExporter exporter = new CPGDOTExporter();
 String dot = exporter.export(cpg);

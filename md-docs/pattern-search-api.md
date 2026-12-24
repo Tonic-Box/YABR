@@ -2,16 +2,16 @@
 
 # Pattern Search API
 
-The Pattern Search API (`com.tonic.analysis.pattern`) provides a high-level fluent interface for finding code patterns across the codebase.
+The Pattern Search API (`com.tonic.yabr.analysis.pattern`) provides a high-level fluent interface for finding code patterns across the codebase.
 
 ---
 
 ## Basic Usage
 
 ```java
-import com.tonic.analysis.pattern.PatternSearch;
-import com.tonic.analysis.pattern.Patterns;
-import com.tonic.analysis.pattern.SearchResult;
+import com.tonic.yabr.analysis.pattern.PatternSearch;
+import com.tonic.yabr.analysis.pattern.Patterns;
+import com.tonic.yabr.analysis.pattern.SearchResult;
 
 ClassPool pool = ClassPool.getDefault();
 ClassFile stringClass = pool.get("java/lang/String");
