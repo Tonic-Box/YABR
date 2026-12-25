@@ -2,17 +2,17 @@
 
 # Program Dependence Graph (PDG) API
 
-The PDG API (`com.tonic.analysis.pdg`) provides intraprocedural program dependence analysis combining control and data dependencies for program slicing and security analysis.
+The PDG API (`com.tonic.yabr.analysis.pdg`) provides intraprocedural program dependence analysis combining control and data dependencies for program slicing and security analysis.
 
 ---
 
 ## Building a PDG
 
 ```java
-import com.tonic.analysis.pdg.PDG;
-import com.tonic.analysis.pdg.PDGBuilder;
-import com.tonic.analysis.ssa.SSA;
-import com.tonic.analysis.ssa.cfg.IRMethod;
+import com.tonic.yabr.analysis.pdg.PDG;
+import com.tonic.yabr.analysis.pdg.PDGBuilder;
+import com.tonic.yabr.analysis.ssa.SSA;
+import com.tonic.yabr.analysis.ssa.cfg.IRMethod;
 
 SSA ssa = new SSA(classFile.getConstPool());
 IRMethod irMethod = ssa.lift(methodEntry);
@@ -57,8 +57,8 @@ System.out.println("Edges: " + pdg.getEdgeCount());
 ## Querying Nodes
 
 ```java
-import com.tonic.analysis.pdg.node.PDGNode;
-import com.tonic.analysis.pdg.node.PDGNodeType;
+import com.tonic.yabr.analysis.pdg.node.PDGNode;
+import com.tonic.yabr.analysis.pdg.node.PDGNodeType;
 
 // Get entry and exit nodes
 PDGNode entry = pdg.getEntryNode();
@@ -80,8 +80,8 @@ Collection<PDGNode> allNodes = pdg.getNodes();
 ## Querying Edges
 
 ```java
-import com.tonic.analysis.pdg.edge.PDGEdge;
-import com.tonic.analysis.pdg.edge.PDGDependenceType;
+import com.tonic.yabr.analysis.pdg.edge.PDGEdge;
+import com.tonic.yabr.analysis.pdg.edge.PDGDependenceType;
 
 // Get all edges
 Collection<PDGEdge> allEdges = pdg.getEdges();
@@ -105,8 +105,8 @@ List<PDGEdge> outgoing = node.getOutgoingEdges();
 ## Program Slicing
 
 ```java
-import com.tonic.analysis.pdg.slice.PDGSlicer;
-import com.tonic.analysis.pdg.slice.SliceResult;
+import com.tonic.yabr.analysis.pdg.slice.PDGSlicer;
+import com.tonic.yabr.analysis.pdg.slice.SliceResult;
 
 PDGSlicer slicer = new PDGSlicer(pdg);
 
@@ -161,8 +161,8 @@ for (PDGNode n : affected.getNodes())
 ## Printing PDGs
 
 ```java
-import com.tonic.analysis.graph.print.PDGPrinter;
-import com.tonic.analysis.graph.print.GraphPrinterConfig;
+import com.tonic.yabr.analysis.graph.print.PDGPrinter;
+import com.tonic.yabr.analysis.graph.print.GraphPrinterConfig;
 
 // Default printer
 PDGPrinter printer = new PDGPrinter();
@@ -181,8 +181,8 @@ PDGPrinter minimal = new PDGPrinter(GraphPrinterConfig.minimal());
 ## DOT Export (Graphviz)
 
 ```java
-import com.tonic.analysis.graph.export.PDGDOTExporter;
-import com.tonic.analysis.graph.export.DOTExporterConfig;
+import com.tonic.yabr.analysis.graph.export.PDGDOTExporter;
+import com.tonic.yabr.analysis.graph.export.DOTExporterConfig;
 
 // Export to DOT format
 PDGDOTExporter exporter = new PDGDOTExporter();

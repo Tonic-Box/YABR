@@ -2,7 +2,7 @@
 
 # Abstract Execution API
 
-The Abstract Execution API (`com.tonic.analysis.absexec`) is a path-exploring interpreter over a single method's
+The Abstract Execution API (`com.tonic.yabr.analysis.absexec`) is a path-exploring interpreter over a single method's
 bytecode that builds operand-stack and local-variable def-use links without an abstract value domain. It answers
 provenance questions directly: which instruction produced the value an instruction popped, which instructions read
 a value a store wrote, and what the original pushing instruction of a value is after following local store/load
@@ -28,8 +28,8 @@ them off the producing instruction through the def-use links.
 ## Quick Start
 
 ```java
-import com.tonic.analysis.absexec.*;
-import com.tonic.analysis.instruction.Instruction;
+import com.tonic.yabr.analysis.absexec.*;
+import com.tonic.yabr.analysis.instruction.Instruction;
 
 List<InsnContext> contexts = new ArrayList<>();
 new Execution(method)

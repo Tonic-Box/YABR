@@ -70,7 +70,7 @@ cw.forceComputeFrames();
 ### Via FrameGenerator Directly
 
 ```java
-import com.tonic.analysis.frame.FrameGenerator;
+import com.tonic.yabr.analysis.frame.FrameGenerator;
 
 FrameGenerator generator = new FrameGenerator(constPool);
 generator.updateStackMapTable(methodEntry);

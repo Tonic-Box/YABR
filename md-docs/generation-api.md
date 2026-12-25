@@ -2,15 +2,15 @@
 
 # Bytecode Generation API
 
-The Generation API (`com.tonic.builder`) provides a fluent builder pattern for creating JVM bytecode from scratch.
+The Generation API (`com.tonic.yabr.builder`) provides a fluent builder pattern for creating JVM bytecode from scratch.
 
 ---
 
 ## Basic Usage
 
 ```java
-import com.tonic.builder.ClassBuilder;
-import com.tonic.type.AccessFlags;
+import com.tonic.yabr.builder.ClassBuilder;
+import com.tonic.yabr.type.AccessFlags;
 
 byte[] bytes = ClassBuilder.create("com/example/HelloWorld")
     .version(AccessFlags.V11, 0)
@@ -621,7 +621,7 @@ identity so they survive landing at a different 4-byte alignment.
 Parse and manipulate JVM type descriptors.
 
 ```java
-import com.tonic.type.TypeDescriptor;
+import com.tonic.yabr.type.TypeDescriptor;
 
 // Primitive types
 TypeDescriptor intType = TypeDescriptor.INT_TYPE;
@@ -674,7 +674,7 @@ int loadOp = intType.getLoadOpcode();      // ILOAD opcode
 Interface containing all JVM constants.
 
 ```java
-import com.tonic.type.AccessFlags;
+import com.tonic.yabr.type.AccessFlags;
 
 // Access modifiers
 int flags = AccessFlags.ACC_PUBLIC | AccessFlags.ACC_STATIC | AccessFlags.ACC_FINAL;
@@ -739,7 +739,7 @@ int longArrayType = AccessFlags.T_LONG;
 Method handle reference for invokedynamic bootstrap methods.
 
 ```java
-import com.tonic.type.MethodHandle;
+import com.tonic.yabr.type.MethodHandle;
 
 MethodHandle bootstrap = new MethodHandle(
     MethodHandle.H_INVOKESTATIC,

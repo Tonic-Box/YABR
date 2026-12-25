@@ -326,7 +326,7 @@ hostCw.insertChainBefore(callSuccessor, List.of(bodyA.redirectReturns(), bodyB.r
 symbolically into the target pool (and regenerating frames):
 
 ```java
-import com.tonic.analysis.MethodGrafter;
+import com.tonic.yabr.analysis.MethodGrafter;
 
 // Rewrite EVERY reference to Sound so it names Game (pool-wide):
 int n = gameClass.redirectClassReferences("pkg/Sound", "pkg/Game");   // redirectOwner is an alias
@@ -437,7 +437,7 @@ bytecode.addIStore(1);
 
 ## Instruction Types
 
-YABR supports all JVM instructions through the `com.tonic.analysis.instruction` package:
+YABR supports all JVM instructions through the `com.tonic.yabr.analysis.instruction` package:
 
 | Category | Examples |
 |----------|----------|
@@ -466,11 +466,11 @@ if (insn instanceof InvokeInsn call)
 ### Scanning raw bytecode
 
 `InstructionFactory.parse(code, constPool)` decodes a method body into `Instruction` objects. When you
-only need to walk code without materialising instructions, `com.tonic.util.InstructionLength` gives the
+only need to walk code without materialising instructions, `com.tonic.yabr.util.InstructionLength` gives the
 encoded length of the instruction at an offset:
 
 ```java
-import com.tonic.util.InstructionLength;
+import com.tonic.yabr.util.InstructionLength;
 
 int i = 0;
 while (i < code.length)
@@ -486,7 +486,7 @@ Fixed-length instructions derive from `Opcode.getOperandCount()`, so the only fo
 `tableswitch`, `lookupswitch` and `wide`. A truncated or malformed instruction returns `-1` rather than
 a guessed length - always guard the advance, or a non-positive result stalls the loop.
 
-`com.tonic.util.Opcode` is the single source of opcode facts: `Opcode.fromCode(int)` resolves a byte to
+`com.tonic.yabr.util.Opcode` is the single source of opcode facts: `Opcode.fromCode(int)` resolves a byte to
 its constant through a lookup table, and `getCode()`/`getMnemonic()`/`getOperandCount()` describe it.
 Prefer switching on `Opcode.fromCode(opcode)` over raw hex case labels.
 

@@ -2,17 +2,17 @@
 
 # Method Similarity API
 
-The Method Similarity API (`com.tonic.analysis.similarity`) finds duplicate and similar methods for de-obfuscation and pattern detection.
+The Method Similarity API (`com.tonic.yabr.analysis.similarity`) finds duplicate and similar methods for de-obfuscation and pattern detection.
 
 ---
 
 ## Building the Method Index
 
 ```java
-import com.tonic.analysis.similarity.MethodSimilarityAnalyzer;
-import com.tonic.analysis.similarity.SimilarityMetric;
-import com.tonic.analysis.similarity.SimilarityResult;
-import com.tonic.parser.ClassPool;
+import com.tonic.yabr.analysis.similarity.MethodSimilarityAnalyzer;
+import com.tonic.yabr.analysis.similarity.SimilarityMetric;
+import com.tonic.yabr.analysis.similarity.SimilarityResult;
+import com.tonic.yabr.parser.ClassPool;
 
 ClassPool pool = ClassPool.getDefault();
 MethodSimilarityAnalyzer analyzer = new MethodSimilarityAnalyzer(pool);
@@ -94,7 +94,7 @@ for (SimilarityResult result : renamed)
 ## Comparing Two Specific Methods
 
 ```java
-import com.tonic.analysis.similarity.MethodSignature;
+import com.tonic.yabr.analysis.similarity.MethodSignature;
 
 // Get signatures for two methods
 MethodSignature sig1 = analyzer.getSignature(

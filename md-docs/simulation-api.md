@@ -2,7 +2,7 @@
 
 # Simulation API
 
-The Simulation API (`com.tonic.analysis.simulation`) provides abstract bytecode/IR simulation for static analysis, tracking execution metrics, value flow, and control flow paths without actually executing code.
+The Simulation API (`com.tonic.yabr.analysis.simulation`) provides abstract bytecode/IR simulation for static analysis, tracking execution metrics, value flow, and control flow paths without actually executing code.
 
 ## Overview
 
@@ -21,9 +21,9 @@ The simulation system is designed around these core principles:
 ## Quick Start
 
 ```java
-import com.tonic.analysis.simulation.core.*;
-import com.tonic.analysis.simulation.listener.*;
-import com.tonic.analysis.simulation.metrics.*;
+import com.tonic.yabr.analysis.simulation.core.*;
+import com.tonic.yabr.analysis.simulation.listener.*;
+import com.tonic.yabr.analysis.simulation.metrics.*;
 
 // Build simulation context
 SimulationContext ctx = SimulationContext.defaults()
@@ -489,7 +489,7 @@ The Simulation API supports full object tracking for points-to analysis, escape 
 Unique identity per NEW instruction:
 
 ```java
-import com.tonic.analysis.simulation.heap.*;
+import com.tonic.yabr.analysis.simulation.heap.*;
 
 // Create allocation site for a NEW instruction
 AllocationSite site = AllocationSite.of("com/example/Foo", 10, "myMethod()V");
@@ -769,8 +769,8 @@ public class HeapTrackingListener implements SimulationListener
 ### Object Tracking Example
 
 ```java
-import com.tonic.analysis.simulation.heap.*;
-import com.tonic.analysis.simulation.state.SimValue;
+import com.tonic.yabr.analysis.simulation.heap.*;
+import com.tonic.yabr.analysis.simulation.state.SimValue;
 
 public class ObjectTrackingExample
 {
@@ -808,9 +808,9 @@ public class ObjectTrackingExample
 ## Complete Example
 
 ```java
-import com.tonic.analysis.simulation.core.*;
-import com.tonic.analysis.simulation.listener.*;
-import com.tonic.analysis.simulation.metrics.*;
+import com.tonic.yabr.analysis.simulation.core.*;
+import com.tonic.yabr.analysis.simulation.listener.*;
+import com.tonic.yabr.analysis.simulation.metrics.*;
 
 public class SimulationExample
 {
@@ -866,7 +866,7 @@ public class SimulationExample
 ## Package Structure
 
 ```
-com.tonic.analysis.simulation/
+com.tonic.yabr.analysis.simulation/
 |-- core/
 |   |-- SimulationContext.java      - Configuration
 |   |-- SimulationState.java        - Immutable execution state

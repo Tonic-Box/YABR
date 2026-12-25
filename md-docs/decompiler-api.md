@@ -17,9 +17,9 @@ the [AST Guide](ast-guide.md).
 The simplest path is the static `decompile` method:
 
 ```java
-import com.tonic.analysis.source.decompile.ClassDecompiler;
-import com.tonic.parser.ClassFile;
-import com.tonic.parser.ClassPool;
+import com.tonic.yabr.analysis.source.decompile.ClassDecompiler;
+import com.tonic.yabr.parser.ClassFile;
+import com.tonic.yabr.parser.ClassPool;
 
 ClassFile cf = ClassPool.getDefault().loadClass(inputStream);
 
@@ -108,7 +108,7 @@ String source = decompiler.decompile();
 **Manual configuration** - add specific transforms, optionally on top of a preset:
 
 ```java
-import com.tonic.analysis.ssa.transform.*;
+import com.tonic.yabr.analysis.ssa.transform.*;
 
 ClassDecompiler decompiler = ClassDecompiler.builder(cf)
     .config(emitterConfig)
@@ -247,13 +247,13 @@ public void problematicMethod()
 
 ## Runnable Demos
 
-- [`examples/.../demo/ast/Decompile.java`](../examples/src/main/java/com/tonic/demo/ast/Decompile.java) - a CLI that decompiles a single `.class`, with `--fqn` and `--preset=none|minimal|standard|aggressive` flags:
+- [`examples/.../demo/ast/Decompile.java`](../examples/src/main/java/com/tonic/yabr/demo/ast/Decompile.java) - a CLI that decompiles a single `.class`, with `--fqn` and `--preset=none|minimal|standard|aggressive` flags:
 
   ```bash
-  java -cp examples/build/classes/java/main com.tonic.demo.ast.Decompile MyClass.class --preset=standard
+  java -cp examples/build/classes/java/main com.tonic.yabr.demo.ast.Decompile MyClass.class --preset=standard
   ```
 
-- [`examples/.../demo/JarDecompiler.java`](../examples/src/main/java/com/tonic/demo/JarDecompiler.java) - walks a jar and decompiles every class.
+- [`examples/.../demo/JarDecompiler.java`](../examples/src/main/java/com/tonic/yabr/demo/JarDecompiler.java) - walks a jar and decompiles every class.
 
 ---
 

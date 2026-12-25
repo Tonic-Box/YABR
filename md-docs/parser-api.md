@@ -355,7 +355,7 @@ String output = SourceEmitter.emit(cu);
 ## Package Structure
 
 ```
-com.tonic.analysis.source.parser/
+com.tonic.yabr.analysis.source.parser/
 |-- JavaParser.java           # Main facade
 |-- Parser.java               # Recursive descent parser
 |-- Lexer.java                # Tokenizer
@@ -366,7 +366,7 @@ com.tonic.analysis.source.parser/
 |-- ParseErrorListener.java   # Error callback
 `-- SourcePosition.java       # Line/column tracking
 
-com.tonic.analysis.source.ast.decl/
+com.tonic.yabr.analysis.source.ast.decl/
 |-- CompilationUnit.java      # Root node
 |-- ImportDecl.java           # Import statement
 |-- TypeDecl.java             # Base interface

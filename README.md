@@ -59,7 +59,7 @@ byte[] bytes = newClass.write();
 
 ## Examples
 
-Runnable examples are in [`examples/src/main/java/com/tonic/demo/`](examples/src/main/java/com/tonic/demo/),
+Runnable examples are in [`examples/src/main/java/com/tonic/yabr/demo/`](examples/src/main/java/com/tonic/yabr/demo/),
 including class creation, SSA transformation, LLVM lowering, AST mutation, decompilation, call
 graphs, dependency analysis, type inference, and pattern search.
 

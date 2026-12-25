@@ -797,9 +797,9 @@ classFile.rebuild();
 Implement the `ClassTransform` interface:
 
 ```java
-import com.tonic.analysis.ssa.transform.ClassTransform;
-import com.tonic.analysis.ssa.SSA;
-import com.tonic.parser.ClassFile;
+import com.tonic.yabr.analysis.ssa.transform.ClassTransform;
+import com.tonic.yabr.analysis.ssa.SSA;
+import com.tonic.yabr.parser.ClassFile;
 
 public class MyClassTransform implements ClassTransform
 {
@@ -947,10 +947,10 @@ int depth = loop.getNestingDepth();
 Implement the `IRTransform` interface:
 
 ```java
-import com.tonic.analysis.ssa.transform.IRTransform;
-import com.tonic.analysis.ssa.cfg.IRMethod;
-import com.tonic.analysis.ssa.cfg.IRBlock;
-import com.tonic.analysis.ssa.ir.*;
+import com.tonic.yabr.analysis.ssa.transform.IRTransform;
+import com.tonic.yabr.analysis.ssa.cfg.IRMethod;
+import com.tonic.yabr.analysis.ssa.cfg.IRBlock;
+import com.tonic.yabr.analysis.ssa.ir.*;
 
 public class MyTransform implements IRTransform
 {
@@ -1068,8 +1068,8 @@ The `ClassDecompiler` supports a configurable transform pipeline. You can use pr
 ### Transform Presets for Decompilation
 
 ```java
-import com.tonic.analysis.source.decompile.ClassDecompiler;
-import com.tonic.analysis.source.decompile.TransformPreset;
+import com.tonic.yabr.analysis.source.decompile.ClassDecompiler;
+import com.tonic.yabr.analysis.source.decompile.TransformPreset;
 
 // Use a preset for quick configuration
 ClassDecompiler decompiler = ClassDecompiler.builder(classFile)
@@ -1091,9 +1091,9 @@ String source = decompiler.decompile();
 ### Custom Transform Pipeline for Decompilation
 
 ```java
-import com.tonic.analysis.source.decompile.ClassDecompiler;
-import com.tonic.analysis.source.decompile.DecompilerConfig;
-import com.tonic.analysis.ssa.transform.*;
+import com.tonic.yabr.analysis.source.decompile.ClassDecompiler;
+import com.tonic.yabr.analysis.source.decompile.DecompilerConfig;
+import com.tonic.yabr.analysis.ssa.transform.*;
 
 // Build a custom transform pipeline
 DecompilerConfig config = DecompilerConfig.builder()

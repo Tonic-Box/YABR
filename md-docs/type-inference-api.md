@@ -2,18 +2,18 @@
 
 # Type Inference API
 
-The Type Inference API (`com.tonic.analysis.typeinference`) performs dataflow analysis to infer types and nullability states for SSA values.
+The Type Inference API (`com.tonic.yabr.analysis.typeinference`) performs dataflow analysis to infer types and nullability states for SSA values.
 
 ---
 
 ## Running Type Inference
 
 ```java
-import com.tonic.analysis.ssa.SSA;
-import com.tonic.analysis.ssa.cfg.IRMethod;
-import com.tonic.analysis.typeinference.TypeInferenceAnalyzer;
-import com.tonic.analysis.typeinference.Nullability;
-import com.tonic.analysis.typeinference.TypeState;
+import com.tonic.yabr.analysis.ssa.SSA;
+import com.tonic.yabr.analysis.ssa.cfg.IRMethod;
+import com.tonic.yabr.analysis.typeinference.TypeInferenceAnalyzer;
+import com.tonic.yabr.analysis.typeinference.Nullability;
+import com.tonic.yabr.analysis.typeinference.TypeState;
 
 SSA ssa = new SSA(classFile.getConstPool());
 IRMethod irMethod = ssa.lift(methodEntry);

@@ -2,15 +2,15 @@
 
 # Instrumentation API
 
-The Instrumentation API (`com.tonic.analysis.instrumentation`) provides a fluent interface for adding hooks to bytecode at various instrumentation points.
+The Instrumentation API (`com.tonic.yabr.analysis.instrumentation`) provides a fluent interface for adding hooks to bytecode at various instrumentation points.
 
 ---
 
 ## Basic Usage
 
 ```java
-import com.tonic.analysis.instrumentation.Instrumenter;
-import com.tonic.parser.ClassFile;
+import com.tonic.yabr.analysis.instrumentation.Instrumenter;
+import com.tonic.yabr.parser.ClassFile;
 
 ClassFile classFile = new ClassFile(inputStream);
 

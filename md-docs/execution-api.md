@@ -2,7 +2,7 @@
 
 # Execution API
 
-The Execution API (`com.tonic.analysis.execution`) provides concrete bytecode execution for debugging, and dynamic analysis. Unlike the [Simulation API](simulation-api.md) which performs abstract interpretation over the IRs, this API executes actual bytecode with mutable state.
+The Execution API (`com.tonic.yabr.analysis.execution`) provides concrete bytecode execution for debugging, and dynamic analysis. Unlike the [Simulation API](simulation-api.md) which performs abstract interpretation over the IRs, this API executes actual bytecode with mutable state.
 
 ## Overview
 
@@ -20,9 +20,9 @@ The Execution API (`com.tonic.analysis.execution`) provides concrete bytecode ex
 ## Quick Start
 
 ```java
-import com.tonic.analysis.execution.core.*;
-import com.tonic.analysis.execution.heap.*;
-import com.tonic.analysis.execution.state.*;
+import com.tonic.yabr.analysis.execution.core.*;
+import com.tonic.yabr.analysis.execution.heap.*;
+import com.tonic.yabr.analysis.execution.state.*;
 
 // Build execution context
 HeapManager heap = new SimpleHeapManager();
@@ -944,12 +944,12 @@ ValueInfo top = stack.get(0);  // Get top of stack
 ## Complete Example
 
 ```java
-import com.tonic.analysis.execution.core.*;
-import com.tonic.analysis.execution.debug.*;
-import com.tonic.analysis.execution.heap.*;
-import com.tonic.analysis.execution.invoke.*;
-import com.tonic.analysis.execution.resolve.*;
-import com.tonic.analysis.execution.state.*;
+import com.tonic.yabr.analysis.execution.core.*;
+import com.tonic.yabr.analysis.execution.debug.*;
+import com.tonic.yabr.analysis.execution.heap.*;
+import com.tonic.yabr.analysis.execution.invoke.*;
+import com.tonic.yabr.analysis.execution.resolve.*;
+import com.tonic.yabr.analysis.execution.state.*;
 
 public class ExecutionExample
 {
@@ -1033,7 +1033,7 @@ public class ExecutionExample
 ## Package Structure
 
 ```
-com.tonic.analysis.execution/
+com.tonic.yabr.analysis.execution/
 |-- core/
 |   |-- BytecodeEngine.java       - Main execution driver
 |   |-- BytecodeContext.java      - Configuration builder
